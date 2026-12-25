@@ -1032,16 +1032,29 @@ p {
 }
 
 .pastor-period-badge {
+  display: inline-flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: fit-content;
   max-width: 100%;
+  border-radius: 14px;
+  margin-bottom: 0.4rem;
+}
+
+.pastor-period-badge .pastor-period-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 0.7rem;
+}
+
+.pastor-period-badge .pastor-period-text {
+  min-width: 0;
   white-space: normal;
   line-height: 1.35;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  border-radius: 14px;
+  text-align: left;
   word-break: normal;
   overflow-wrap: break-word;
-  margin-bottom: 0.4rem;
 }
 
 .pastor-name {

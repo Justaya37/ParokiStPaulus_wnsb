@@ -26,12 +26,12 @@
                         <div class="pastor-identity">
                             @if($p->isMasihMenjabat())
                                 <span class="badge-paroki badge-blush pastor-period-badge">
-                                    <i class="fa-solid fa-circle-check" style="font-size: 0.7rem; flex-shrink: 0;"></i>
-                                    <span>Masa Pelayanan: {{ $p->periode_pelayanan }}</span>
+                                    <i class="fa-solid fa-circle-check pastor-period-icon" aria-hidden="true"></i>
+                                    <span class="pastor-period-text">Masa Pelayanan: {{ $p->periode_pelayanan }}</span>
                                 </span>
                             @else
                                 <span class="badge-paroki badge-neutral pastor-period-badge">
-                                    <span>Masa Pelayanan: {{ $p->periode_pelayanan }}</span>
+                                    <span class="pastor-period-text">Masa Pelayanan: {{ $p->periode_pelayanan }}</span>
                                 </span>
                             @endif
                             <h3 class="pastor-name">{{ $p->nama_lengkap }}</h3>
