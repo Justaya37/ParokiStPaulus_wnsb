@@ -44,11 +44,13 @@
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-left: 3px solid var(--color-primary);">
                 <div>
                     <!-- Header Kartu -->
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; gap: 0.5rem;">
-                        <span class="badge-paroki {{ $j->stasi_id ? 'badge-stasi' : 'badge-utama' }}">
-                            {{ $j->stasi ? $j->stasi->nama_stasi : 'Gereja Utama Wonosobo' }}
-                        </span>
-                        <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-accent); border: 1px solid var(--color-border); padding: 0.2rem 0.55rem; border-radius: var(--radius-md); background-color: var(--color-surface-subtle);">
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki {{ $j->stasi_id ? 'badge-stasi' : 'badge-utama' }} badge-location-wrap">
+                                {{ $j->stasi ? $j->stasi->nama_stasi : 'Gereja Utama Wonosobo' }}
+                            </span>
+                        </div>
+                        <span class="badge-type-fixed">
                             {{ ucfirst(str_replace('_', ' ', $j->tipe_perayaan)) }}
                         </span>
                     </div>

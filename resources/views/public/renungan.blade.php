@@ -19,9 +19,11 @@
         @forelse($renungans as $rn)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--color-primary);">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge-paroki badge-blush">Sapaan Gembala</span>
-                        <span style="font-size: 0.8rem; color: var(--color-text-secondary);">
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-blush badge-location-wrap">Sapaan Gembala</span>
+                        </div>
+                        <span class="meta-date-fixed">
                             <i class="fa-regular fa-calendar"></i> {{ $rn->tanggal_renungan ? $rn->tanggal_renungan->isoFormat('D MMM Y') : '' }}
                         </span>
                     </div>

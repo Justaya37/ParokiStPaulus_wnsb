@@ -43,9 +43,11 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem;">
             @forelse($jadwalUtama->take(3) as $j)
                 <div class="card-paroki" style="border-left: 3px solid var(--color-primary);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 0.5rem;">
-                        <span class="badge-paroki badge-utama">Gereja Utama Wonosobo</span>
-                        <span style="font-size: 0.8rem; color: var(--color-text-secondary);"><i class="fa-solid fa-language"></i> {{ $j->bahasa }}</span>
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-utama badge-location-wrap">Gereja Utama Wonosobo</span>
+                        </div>
+                        <span class="meta-date-fixed"><i class="fa-solid fa-language"></i> {{ $j->bahasa }}</span>
                     </div>
                     <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">{{ $j->nama_perayaan }}</h3>
                     <div style="font-size: 1.05rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.5rem;">
@@ -96,9 +98,11 @@
 
             <!-- 20 Simbol Arsitektur Preview Card -->
             <div class="card-paroki" style="padding: 1.85rem;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 0.5rem;">
-                    <span class="badge-paroki badge-stasi">Inkulturasi Jawa - Katolik</span>
-                    <span style="font-size: 0.825rem; font-weight: 600; color: var(--color-accent);">20 Simbol Arsitektur</span>
+                <div class="card-meta-header" style="margin-bottom: 1rem;">
+                    <div class="badge-slot-left">
+                        <span class="badge-paroki badge-stasi badge-location-wrap">Inkulturasi Jawa - Katolik</span>
+                    </div>
+                    <span class="meta-date-fixed" style="font-size: 0.825rem; font-weight: 600; color: var(--color-accent);">20 Simbol Arsitektur</span>
                 </div>
                 <h3 style="font-size: 1.4rem; margin-bottom: 0.65rem;">Joglo Pangrawit &amp; Goa Garba</h3>
                 <p style="font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.35rem;">
@@ -133,9 +137,11 @@
                 @if($renunganTerbaru)
                     <div class="card-paroki" style="height: calc(100% - 2.5rem); display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                                <span class="badge-paroki badge-blush"><i class="fa-solid fa-scroll"></i> Renungan Mingguan</span>
-                                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">{{ $renunganTerbaru->tanggal_renungan ? $renunganTerbaru->tanggal_renungan->isoFormat('D MMMM Y') : '' }}</span>
+                            <div class="card-meta-header">
+                                <div class="badge-slot-left">
+                                    <span class="badge-paroki badge-blush badge-location-wrap"><i class="fa-solid fa-scroll"></i> Renungan Mingguan</span>
+                                </div>
+                                <span class="meta-date-fixed">{{ $renunganTerbaru->tanggal_renungan ? $renunganTerbaru->tanggal_renungan->isoFormat('D MMMM Y') : '' }}</span>
                             </div>
                             <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">
                                 <a href="{{ route('public.renungan.detail', $renunganTerbaru->slug) }}">{{ $renunganTerbaru->judul }}</a>
@@ -170,9 +176,11 @@
                 @if($wartaTerbaru)
                     <div class="card-paroki" style="height: calc(100% - 2.5rem); display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--color-primary);">
                         <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                                <span class="badge-paroki badge-utama"><i class="fa-solid fa-file-pdf"></i> Dokumen Resmi</span>
-                                <span style="font-size: 0.8rem; color: var(--color-text-secondary);">Terbit: {{ $wartaTerbaru->tanggal_terbit ? $wartaTerbaru->tanggal_terbit->isoFormat('D MMMM Y') : '' }}</span>
+                            <div class="card-meta-header">
+                                <div class="badge-slot-left">
+                                    <span class="badge-paroki badge-utama badge-location-wrap"><i class="fa-solid fa-file-pdf"></i> Dokumen Resmi</span>
+                                </div>
+                                <span class="meta-date-fixed">Terbit: {{ $wartaTerbaru->tanggal_terbit ? $wartaTerbaru->tanggal_terbit->isoFormat('D MMMM Y') : '' }}</span>
                             </div>
                             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">{{ $wartaTerbaru->judul }}</h3>
                             <div style="font-size: 0.875rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.75rem;">
@@ -218,9 +226,11 @@
             @forelse($beritas as $b)
                 <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                            <span class="badge-paroki badge-utama">{{ $b->kategori->nama_kategori ?? 'Warta Paroki' }}</span>
-                            <span style="font-size: 0.8rem; color: var(--color-text-secondary);">{{ $b->published_at ? $b->published_at->isoFormat('D MMM Y') : '' }}</span>
+                        <div class="card-meta-header">
+                            <div class="badge-slot-left">
+                                <span class="badge-paroki badge-utama badge-location-wrap">{{ $b->kategori->nama_kategori ?? 'Warta Paroki' }}</span>
+                            </div>
+                            <span class="meta-date-fixed">{{ $b->published_at ? $b->published_at->isoFormat('D MMM Y') : '' }}</span>
                         </div>
                         <h3 style="font-size: 1.2rem; margin-bottom: 0.65rem; line-height: 1.35;">
                             <a href="{{ route('public.berita.detail', $b->slug) }}">{{ $b->judul }}</a>

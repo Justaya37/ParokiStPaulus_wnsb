@@ -19,9 +19,11 @@
         @forelse($beritas as $b)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge-paroki badge-utama">{{ $b->kategori->nama_kategori ?? 'Warta Paroki' }}</span>
-                        <span style="font-size: 0.8rem; color: var(--color-text-secondary);">
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-utama badge-location-wrap">{{ $b->kategori->nama_kategori ?? 'Warta Paroki' }}</span>
+                        </div>
+                        <span class="meta-date-fixed">
                             <i class="fa-regular fa-calendar"></i> {{ $b->published_at ? $b->published_at->isoFormat('D MMM Y') : '' }}
                         </span>
                     </div>

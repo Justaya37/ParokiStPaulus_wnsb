@@ -19,9 +19,11 @@
         @forelse($agendas as $ag)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge-paroki badge-utama">{{ $ag->kategori_kegiatan }}</span>
-                        <span style="font-size: 0.8rem; font-weight: 600; color: var(--color-accent);">
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-utama badge-location-wrap">{{ $ag->kategori_kegiatan }}</span>
+                        </div>
+                        <span class="meta-date-fixed" style="font-weight: 600; color: var(--color-accent);">
                             <i class="fa-regular fa-calendar"></i> {{ $ag->tanggal_mulai ? $ag->tanggal_mulai->isoFormat('D MMM Y') : '' }}
                         </span>
                     </div>

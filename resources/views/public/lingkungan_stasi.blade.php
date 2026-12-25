@@ -35,9 +35,11 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
             @foreach($lingkungans as $ling)
                 <div class="card-paroki">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge-paroki badge-utama">{{ $ling->nomor_lingkungan }}</span>
-                        <span style="font-size: 0.8rem; color: var(--color-text-secondary);"><i class="fa-solid fa-map-pin"></i> {{ $ling->wilayah ?? 'Wonosobo' }}</span>
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-utama badge-location-wrap">{{ $ling->nomor_lingkungan }}</span>
+                        </div>
+                        <span class="meta-date-fixed"><i class="fa-solid fa-map-pin"></i> {{ $ling->wilayah ?? 'Wonosobo' }}</span>
                     </div>
                     <h3 style="font-size: 1.2rem; margin-bottom: 0.35rem; color: var(--color-heading);">{{ $ling->nama_lingkungan }}</h3>
                     <div style="font-size: 0.85rem; font-weight: 600; color: var(--color-accent); margin-bottom: 0.75rem;">
@@ -69,10 +71,12 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
             @foreach($stasis as $st)
                 <div class="card-paroki" style="border-top: 3px solid var(--color-primary);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge-paroki badge-stasi">Stasi Paroki</span>
+                    <div class="card-meta-header">
+                        <div class="badge-slot-left">
+                            <span class="badge-paroki badge-stasi badge-location-wrap">Stasi Paroki</span>
+                        </div>
                         @if($st->jarak_dari_pusat_km)
-                            <span style="font-size: 0.8rem; color: var(--color-text-secondary);"><i class="fa-solid fa-route"></i> {{ $st->jarak_dari_pusat_km }} km dari Paroki</span>
+                            <span class="meta-date-fixed"><i class="fa-solid fa-route"></i> {{ $st->jarak_dari_pusat_km }} km dari Paroki</span>
                         @endif
                     </div>
                     <h3 style="font-size: 1.25rem; margin-bottom: 0.35rem; color: var(--color-heading);">{{ $st->nama_stasi }}</h3>
