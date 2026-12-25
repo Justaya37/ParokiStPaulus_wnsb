@@ -37,7 +37,7 @@
         });
 
         window.addEventListener('resize', function () {
-            if (window.innerWidth > 991 && mainNav.classList.contains('mobile-active')) {
+            if (window.innerWidth > 992 && mainNav.classList.contains('mobile-active')) {
                 setMenuState(false);
             }
         });
@@ -76,7 +76,7 @@
         });
 
         window.addEventListener('resize', function () {
-            if (window.innerWidth > 991) {
+            if (window.innerWidth > 992) {
                 sidebar.classList.remove('is-open');
                 sidebarToggle.setAttribute('aria-expanded', 'false');
             }

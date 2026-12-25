@@ -1956,7 +1956,7 @@ nav[role="navigation"] svg {
   }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 992px) {
   .dashboard-layout {
     flex-direction: column;
   }
@@ -2019,17 +2019,20 @@ nav[role="navigation"] svg {
     left: 0;
     right: 0;
     width: 100%;
+    box-sizing: border-box;
     background-color: var(--color-card);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
     padding: 0.85rem 1.25rem 1.25rem;
     flex-direction: column;
+    flex-wrap: nowrap !important;
     align-items: stretch;
     gap: 0.35rem;
-    max-height: calc(100vh - 75px);
+    max-height: calc(100dvh - 115px);
     overflow-x: hidden;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     z-index: 999;
   }
 
@@ -2037,9 +2040,17 @@ nav[role="navigation"] svg {
     display: flex !important;
   }
 
+  .navbar-nav > * {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .navbar-nav .nav-link {
     width: 100%;
     display: block;
+    box-sizing: border-box;
+    white-space: normal;
     padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
     border-bottom: 1px solid var(--color-border);
@@ -2051,26 +2062,35 @@ nav[role="navigation"] svg {
   }
 
   .nav-dropdown {
+    display: block;
     width: 100%;
     margin-top: 0.35rem;
-    position: static;
+    position: static !important;
+    box-sizing: border-box;
   }
 
   .nav-dropdown-toggle {
     width: 100%;
+    box-sizing: border-box;
     justify-content: space-between;
     padding: 0.7rem 0.85rem;
     font-size: 0.9rem;
+    white-space: normal;
   }
 
   .nav-dropdown-menu {
-    position: static;
-    box-shadow: none;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     margin-top: 0.45rem;
     width: 100%;
     min-width: 0;
+    box-sizing: border-box;
     background-color: var(--color-surface-subtle);
     padding: 0.35rem 0;
     display: none;
