@@ -1702,13 +1702,29 @@ input[type="radio"] {
   color: #FFFFFF;
 }
 
+.form-actions-paroki,
 .modal-footer-paroki {
   display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: flex-end;
-  gap: 0.75rem;
+  gap: 10px;
+  width: 100%;
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-border);
+}
+
+.form-actions-paroki .btn-paroki,
+.modal-footer-paroki .btn-paroki {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.form-actions-paroki .btn-secondary,
+.modal-footer-paroki .btn-secondary {
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -2244,7 +2260,66 @@ nav[role="navigation"] svg {
     padding: 1.25rem;
   }
   .dashboard-topbar {
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #sidebarToggleBtn {
+    flex-shrink: 0;
+  }
+  .topbar-page-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.95rem;
+  }
+  .topbar-public-link {
+    display: none;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .dashboard-topbar .theme-toggle-btn {
+    flex-shrink: 0;
+  }
+  .paroki-pagination-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+    padding-inline: 0;
+  }
+  .pagination-info {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .pagination-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin: 0 auto;
   }
 }
 
@@ -2320,28 +2395,11 @@ nav[role="navigation"] svg {
     color: var(--color-text-secondary);
     margin-bottom: 0.25rem;
   }
-  .paroki-pagination-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.75rem;
-  }
-  .dashboard-topbar {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .topbar-left {
-    flex: 1 1 auto;
-    gap: 0.5rem;
-  }
   .topbar-page-title {
     font-size: 0.9rem;
   }
-  .topbar-public-link {
-    display: none;
-  }
   .topbar-user-info {
-    max-width: 120px;
+    max-width: 110px;
   }
   .topbar-user-name,
   .topbar-user-role {
@@ -2393,5 +2451,18 @@ nav[role="navigation"] svg {
   }
   .pastor-name {
     font-size: 1.075rem;
+  }
+  .pagination-link {
+    padding: 0.38rem 0.58rem;
+    font-size: 0.78rem;
+    min-width: 30px;
+  }
+  .modal-card-paroki {
+    padding: 1.15rem;
+  }
+  .form-actions-paroki .btn-paroki,
+  .modal-footer-paroki .btn-paroki {
+    padding: 10px 14px;
+    font-size: 0.875rem;
   }
 }

@@ -63,7 +63,7 @@
             <textarea name="isi" id="isi" class="form-control" rows="12" required placeholder="Tuliskan berita lengkap...">{{ old('isi') }}</textarea>
         </div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+        <div class="form-actions-paroki">
             <a href="{{ route('komsos.berita.index') }}" class="btn-paroki btn-secondary">Batal</a>
             <button type="submit" class="btn-paroki btn-primary">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Berita

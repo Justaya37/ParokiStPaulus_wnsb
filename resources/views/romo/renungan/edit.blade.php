@@ -47,7 +47,7 @@
             </select>
         </div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+        <div class="form-actions-paroki">
             <a href="{{ route('romo.renungan.index') }}" class="btn-paroki btn-secondary">Batal</a>
             <button type="submit" class="btn-paroki btn-primary">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
