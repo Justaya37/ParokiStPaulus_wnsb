@@ -45,7 +45,7 @@
 </div>
 
 <!-- Grid Foto dalam Album -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.5rem;">
     @forelse($album->fotos as $f)
         <div class="card-paroki" style="padding: 0.75rem;">
             <div style="height: 180px; background-color: var(--color-surface-subtle); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center;">

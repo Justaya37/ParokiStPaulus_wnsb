@@ -15,7 +15,7 @@
 </div>
 
 <div class="container section-py">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         @forelse($wartas as $w)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--color-primary);">
                 <div>

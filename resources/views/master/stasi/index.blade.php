@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem;">
     @foreach($stasis as $s)
         <div class="card-static">
             <form action="{{ route('master.stasi.update', $s->id) }}" method="POST">

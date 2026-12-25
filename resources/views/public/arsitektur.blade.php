@@ -16,7 +16,7 @@
 
 <div class="container section-py">
     <!-- Penjelasan Konsep Filosofis -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.25rem; margin-bottom: 3.5rem; align-items: center;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.25rem; margin-bottom: 3.5rem; align-items: center;">
         <div>
             <span class="badge-paroki badge-utama" style="margin-bottom: 0.5rem;">Konsep Ruang Sakral</span>
             <h2 style="font-size: 2rem; margin-bottom: 1rem;">{{ $filosofi->konsep_utama ?? 'Goa Garba / Garbha Griha' }}</h2>
@@ -56,7 +56,7 @@
             </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
             @foreach($simbols as $sb)
                 <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--color-primary);">
                     <div>

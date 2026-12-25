@@ -56,7 +56,7 @@
                     "{{ $sk->deskripsi_teologis }}"
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem;">
                     <!-- Persyaratan Fisik -->
                     <div style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); padding: 1.25rem; border-radius: var(--radius-md);">
                         <h4 style="font-size: 1rem; color: var(--color-heading); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">

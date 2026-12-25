@@ -39,7 +39,7 @@
     </div>
 
     <!-- Jadwal Cards -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem;">
         @forelse($jadwals as $j)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-left: 3px solid var(--color-primary);">
                 <div>

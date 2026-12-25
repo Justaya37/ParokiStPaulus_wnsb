@@ -40,7 +40,7 @@
             </a>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem;">
             @forelse($jadwalUtama->take(3) as $j)
                 <div class="card-paroki" style="border-left: 3px solid var(--color-primary);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 0.5rem;">
@@ -68,7 +68,7 @@
 <!-- Sambutan Pastor & Filosofi Singkat -->
 <section class="section-py">
     <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.5rem; align-items: center;">
             <!-- Profil Singkat -->
             <div>
                 <span class="badge-paroki badge-utama" style="margin-bottom: 0.5rem;">Tentang Paroki</span>
@@ -123,7 +123,7 @@
 <!-- Warta Paroki & Renungan Section -->
 <section class="section-subtle" style="padding: 3.5rem 0;">
     <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem;">
             <!-- Renungan Gembala Terbaru -->
             <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem;">
@@ -214,7 +214,7 @@
             </a>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem;">
             @forelse($beritas as $b)
                 <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>

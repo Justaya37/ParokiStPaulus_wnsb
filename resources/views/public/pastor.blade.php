@@ -15,7 +15,7 @@
 </div>
 
 <div class="container section-py">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.75rem;">
         @forelse($pastors as $p)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                 <div>

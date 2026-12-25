@@ -5,6 +5,8 @@
         var menuBtn = document.getElementById('mobileMenuBtn');
         var mainNav = document.getElementById('mainNav');
         var menuIcon = menuBtn ? menuBtn.querySelector('i') : null;
+        var quickDropdown = document.getElementById('quickAccessDropdown');
+        var quickBtn = document.getElementById('quickAccessBtn');
 
         if (!menuBtn || !mainNav) return;
 
@@ -16,9 +18,14 @@
                 menuIcon.classList.toggle('fa-bars', !open);
                 menuIcon.classList.toggle('fa-xmark', open);
             }
+            if (!open && quickDropdown && quickBtn) {
+                quickDropdown.classList.remove('is-open');
+                quickBtn.setAttribute('aria-expanded', 'false');
+            }
         }
 
         menuBtn.addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
             setMenuState(!mainNav.classList.contains('mobile-active'));
         });
@@ -43,6 +50,7 @@
         if (!quickBtn || !quickDropdown) return;
 
         quickBtn.addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
             var isOpen = quickDropdown.classList.toggle('is-open');
             quickBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');

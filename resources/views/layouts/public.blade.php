@@ -131,7 +131,7 @@
     <!-- Footer -->
     <footer class="paroki-footer">
         <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
                 <!-- Col 1: About Paroki -->
                 <div>
                     <h4 style="font-size: 1.2rem;">Paroki Santo Paulus Wonosobo</h4>

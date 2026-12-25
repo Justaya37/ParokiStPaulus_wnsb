@@ -16,7 +16,7 @@
 
 <div class="container section-py">
     <!-- Identitas Paroki -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.25rem; margin-bottom: 4rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.25rem; margin-bottom: 4rem;">
         <div>
             <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Visi &amp; Misi Pastoral</h2>
             <div class="card-paroki" style="margin-bottom: 1.25rem; border-left: 3px solid var(--color-primary);">
@@ -36,30 +36,30 @@
         <div>
             <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Identitas Gereja</h2>
             <div class="card-static">
-                <table style="width: 100%; border-collapse: collapse; font-size: 0.925rem;">
-                    <tr style="border-bottom: 1px solid var(--color-border);">
-                        <td style="padding: 0.75rem 0; font-weight: 600; width: 140px; color: var(--color-text-secondary);">Nama Resmi</td>
-                        <td style="padding: 0.75rem 0; font-weight: 700; color: var(--color-heading);">{{ $profil->nama_paroki }}</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--color-border);">
-                        <td style="padding: 0.75rem 0; font-weight: 600; color: var(--color-text-secondary);">Pelindung</td>
-                        <td style="padding: 0.75rem 0;">{{ $profil->pelindung }}</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--color-border);">
-                        <td style="padding: 0.75rem 0; font-weight: 600; color: var(--color-text-secondary);">Pesta Nama</td>
-                        <td style="padding: 0.75rem 0;">{{ $profil->pesta_nama }}</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--color-border);">
-                        <td style="padding: 0.75rem 0; font-weight: 600; color: var(--color-text-secondary);">Keuskupan</td>
-                        <td style="padding: 0.75rem 0;">{{ $profil->keuskupan }}</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--color-border);">
-                        <td style="padding: 0.75rem 0; font-weight: 600; color: var(--color-text-secondary);">Alamat</td>
-                        <td style="padding: 0.75rem 0;">{{ $profil->alamat }}</td>
+                <table class="table-info-stack">
+                    <tr>
+                        <td>Nama Resmi</td>
+                        <td style="font-weight: 700; color: var(--color-heading);">{{ $profil->nama_paroki }}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 0.75rem 0; font-weight: 600; color: var(--color-text-secondary);">Kontak</td>
-                        <td style="padding: 0.75rem 0;">
+                        <td>Pelindung</td>
+                        <td>{{ $profil->pelindung }}</td>
+                    </tr>
+                    <tr>
+                        <td>Pesta Nama</td>
+                        <td>{{ $profil->pesta_nama }}</td>
+                    </tr>
+                    <tr>
+                        <td>Keuskupan</td>
+                        <td>{{ $profil->keuskupan }}</td>
+                    </tr>
+                    <tr>
+                        <td>Alamat</td>
+                        <td>{{ $profil->alamat }}</td>
+                    </tr>
+                    <tr>
+                        <td>Kontak</td>
+                        <td>
                             <div>{{ $profil->telepon }} &bull; {{ $profil->email }}</div>
                             @if($profil->whatsapp)
                                 <div style="margin-top: 0.6rem;">
@@ -136,7 +136,7 @@
             </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
             @foreach($kategorials as $kat)
                 <div class="card-paroki">
                     <span class="badge-paroki badge-utama" style="margin-bottom: 0.5rem;">{{ $kat->kode_organisasi }}</span>

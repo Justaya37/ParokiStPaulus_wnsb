@@ -32,7 +32,7 @@
             <p style="color: var(--color-text-secondary);">Paguyuban keluarga kristiani yang tersebar di wilayah pastoral Wonosobo.</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
             @foreach($lingkungans as $ling)
                 <div class="card-paroki">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
@@ -66,7 +66,7 @@
             <p style="color: var(--color-text-secondary);">Gereja dan kapel stasi di luar pusat paroki yang tetap bersatu dalam perayaan iman.</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
             @foreach($stasis as $st)
                 <div class="card-paroki" style="border-top: 3px solid var(--color-primary);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">

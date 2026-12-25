@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1.25rem;">
     @foreach($kategorials as $k)
         <div class="card-static">
             <form action="{{ route('master.kategorial.update', $k->id) }}" method="POST">

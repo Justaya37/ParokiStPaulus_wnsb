@@ -16,7 +16,7 @@
 </div>
 
 <!-- Grid Album -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
     @forelse($albums as $alb)
         <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div>

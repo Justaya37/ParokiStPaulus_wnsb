@@ -44,7 +44,7 @@
             <textarea name="alamat" id="alamat" class="form-control" rows="2" required>{{ old('alamat', $profil->alamat) }}</textarea>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem 1.25rem;">
             <div class="form-group">
                 <label class="form-label" for="telepon">Nomor Telepon Sekretariat</label>
                 <input type="text" name="telepon" id="telepon" class="form-control" value="{{ old('telepon', $profil->telepon) }}">

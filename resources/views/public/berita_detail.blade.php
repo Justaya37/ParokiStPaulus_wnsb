@@ -34,7 +34,7 @@
     @if($beritaTerkait->count() > 0)
         <div>
             <h3 style="font-size: 1.3rem; margin-bottom: 1.15rem; color: var(--color-heading);">Berita Lainnya</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem;">
                 @foreach($beritaTerkait as $bt)
                     <div class="card-paroki" style="padding: 1.15rem;">
                         <span style="font-size: 0.75rem; color: var(--color-text-secondary); font-weight: 600;">

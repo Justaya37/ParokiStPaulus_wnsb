@@ -20,7 +20,7 @@
 
 <div class="container section-py" style="max-width: 860px;">
     <!-- Informasi Waktu & Tempat Card -->
-    <div class="card-surface" style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+    <div class="card-surface" style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem;">
         <div>
             <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.2rem;">Tanggal:</div>
             <div style="font-size: 1rem; font-weight: 600; color: var(--color-heading);">
