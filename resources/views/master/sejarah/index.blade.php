@@ -25,7 +25,7 @@
                     <th>Judul Peristiwa</th>
                     <th>Uraian Deskripsi</th>
                     <th style="width: 80px;">Urutan</th>
-                    <th style="text-align: right; width: 110px;">Aksi</th>
+                    <th style="text-align: right; width: 170px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,13 +36,28 @@
                         <td style="font-size: 0.875rem;">{{ $s->deskripsi }}</td>
                         <td>{{ $s->urutan }}</td>
                         <td style="text-align: right;">
-                            <form action="{{ route('master.sejarah.destroy', $s->id) }}" method="POST" data-confirm="Hapus peristiwa sejarah ini?" style="display: inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
-                                    <i class="fa-solid fa-trash"></i> Hapus
+                            <div class="table-actions-cell">
+                                <button type="button"
+                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                    data-modal-target="modalEditSejarah"
+                                    data-form-id="formEditSejarah"
+                                    data-action="{{ route('master.sejarah.update', $s->id) }}"
+                                    data-payload="{{ json_encode([
+                                        'tahun' => $s->tahun,
+                                        'urutan' => $s->urutan ?? 0,
+                                        'judul_peristiwa' => $s->judul_peristiwa,
+                                        'deskripsi' => $s->deskripsi,
+                                    ]) }}">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
-                            </form>
+                                <form action="{{ route('master.sejarah.destroy', $s->id) }}" method="POST" data-confirm="Hapus peristiwa sejarah ini?" style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                        <i class="fa-solid fa-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -91,6 +106,46 @@
             <div class="modal-footer-paroki">
                 <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalTambahSejarah">Batal</button>
                 <button type="submit" class="btn-paroki btn-primary">Simpan Sejarah</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Sejarah -->
+<div id="modalEditSejarah" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki modal-sm" role="dialog" aria-modal="true" aria-labelledby="titleEditSejarah">
+        <div class="modal-header-paroki">
+            <h3 id="titleEditSejarah" class="modal-title-paroki">Edit Peristiwa Sejarah</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalEditSejarah" aria-label="Tutup">&times;</button>
+        </div>
+
+        <form id="formEditSejarah" action="#" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="edit_sejarah_tahun">Tahun / Periode *</label>
+                    <input type="text" name="tahun" id="edit_sejarah_tahun" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit_sejarah_urutan">Nomor Urutan</label>
+                    <input type="number" name="urutan" id="edit_sejarah_urutan" class="form-control" value="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_sejarah_judul_peristiwa">Judul Peristiwa *</label>
+                <input type="text" name="judul_peristiwa" id="edit_sejarah_judul_peristiwa" class="form-control" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="edit_sejarah_deskripsi">Uraian Sejarah *</label>
+                <textarea name="deskripsi" id="edit_sejarah_deskripsi" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalEditSejarah">Batal</button>
+                <button type="submit" class="btn-paroki btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>

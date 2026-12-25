@@ -53,13 +53,34 @@
                             @endif
                         </td>
                         <td style="text-align: right;">
-                            <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" data-confirm="Hapus agenda ini?" style="display: inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
-                                    <i class="fa-solid fa-trash"></i> Hapus
+                            <div class="table-actions-cell">
+                                <button type="button"
+                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                    data-modal-target="modalEditAgenda"
+                                    data-form-id="formEditAgenda"
+                                    data-action="{{ route('admin.agenda.update', $ag->id) }}"
+                                    data-payload="{{ json_encode([
+                                        'nama_kegiatan' => $ag->nama_kegiatan,
+                                        'kategori_kegiatan' => $ag->kategori_kegiatan,
+                                        'penyelenggara' => $ag->penyelenggara,
+                                        'tanggal_mulai' => $ag->tanggal_mulai ? $ag->tanggal_mulai->format('Y-m-d') : '',
+                                        'tanggal_selesai' => $ag->tanggal_selesai ? $ag->tanggal_selesai->format('Y-m-d') : '',
+                                        'waktu_mulai' => $ag->waktu_mulai ? date('H:i', strtotime($ag->waktu_mulai)) : '',
+                                        'lokasi' => $ag->lokasi,
+                                        'deskripsi' => $ag->deskripsi,
+                                        'kontak_person' => $ag->kontak_person ?? '',
+                                        'is_aktif' => (bool) $ag->is_aktif,
+                                    ]) }}">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
-                            </form>
+                                <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" data-confirm="Hapus agenda ini?" style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                        <i class="fa-solid fa-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -142,6 +163,76 @@
             <div class="modal-footer-paroki">
                 <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalTambahAgenda">Batal</button>
                 <button type="submit" class="btn-paroki btn-primary">Simpan Agenda</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Agenda -->
+<div id="modalEditAgenda" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleEditAgenda">
+        <div class="modal-header-paroki">
+            <h3 id="titleEditAgenda" class="modal-title-paroki">Edit Agenda Kegiatan</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalEditAgenda" aria-label="Tutup">&times;</button>
+        </div>
+
+        <form id="formEditAgenda" action="#" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="form-group">
+                <label class="form-label" for="edit_agenda_nama_kegiatan">Nama Kegiatan *</label>
+                <input type="text" name="nama_kegiatan" id="edit_agenda_nama_kegiatan" class="form-control" required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_kategori_kegiatan">Kategori *</label>
+                    <input type="text" name="kategori_kegiatan" id="edit_agenda_kategori_kegiatan" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_penyelenggara">Penyelenggara *</label>
+                    <input type="text" name="penyelenggara" id="edit_agenda_penyelenggara" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_tanggal_mulai">Tanggal Mulai *</label>
+                    <input type="date" name="tanggal_mulai" id="edit_agenda_tanggal_mulai" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_tanggal_selesai">Tanggal Selesai (Opsional)</label>
+                    <input type="date" name="tanggal_selesai" id="edit_agenda_tanggal_selesai" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_waktu_mulai">Waktu Mulai</label>
+                    <input type="time" name="waktu_mulai" id="edit_agenda_waktu_mulai" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit_agenda_lokasi">Lokasi Kegiatan *</label>
+                    <input type="text" name="lokasi" id="edit_agenda_lokasi" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_agenda_deskripsi">Deskripsi Lengkap *</label>
+                <textarea name="deskripsi" id="edit_agenda_deskripsi" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_agenda_kontak_person">Narahubung (Kontak Person)</label>
+                <input type="text" name="kontak_person" id="edit_agenda_kontak_person" class="form-control">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="is_aktif" value="1">
+                    <span style="font-size: 0.875rem; font-weight: 600;">Aktifkan Publikasi Agenda</span>
+                </label>
+            </div>
+
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalEditAgenda">Batal</button>
+                <button type="submit" class="btn-paroki btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>

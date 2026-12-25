@@ -126,6 +126,54 @@
             }
         });
 
+        // Generic Edit Modal Population (Jadwal, Petugas, Agenda, Warta, Users, Sejarah)
+        document.querySelectorAll('.js-edit-modal-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var modalId = btn.dataset.modalTarget;
+                var formId = btn.dataset.formId;
+                var modal = modalId ? document.getElementById(modalId) : null;
+                var form = formId ? document.getElementById(formId) : null;
+
+                if (!modal || !form) return;
+
+                form.action = btn.dataset.action || '#';
+
+                var payload = {};
+                if (btn.dataset.payload) {
+                    try {
+                        payload = JSON.parse(btn.dataset.payload);
+                    } catch (err) {
+                        payload = {};
+                    }
+                }
+
+                Object.keys(payload).forEach(function (key) {
+                    var value = payload[key];
+                    var field = form.querySelector('[name="' + key + '"]');
+                    if (field) {
+                        if (field.type === 'checkbox') {
+                            field.checked = Boolean(value);
+                        } else if (field.type === 'file') {
+                            field.value = '';
+                        } else {
+                            field.value = value !== null && value !== undefined ? String(value) : '';
+                        }
+                    }
+
+                    modal.querySelectorAll('[data-edit-text="' + key + '"]').forEach(function (el) {
+                        el.textContent = value !== null && value !== undefined && value !== '' ? String(value) : '-';
+                    });
+                });
+
+                var selfNotice = modal.querySelector('[data-self-protected-notice]');
+                if (selfNotice) {
+                    selfNotice.style.display = payload.is_self ? 'block' : 'none';
+                }
+
+                openModal(modal);
+            });
+        });
+
         // Edit Pastor Modal Population
         var editForm = document.getElementById('formEditPastor');
         var editModal = document.getElementById('modalEditPastor');

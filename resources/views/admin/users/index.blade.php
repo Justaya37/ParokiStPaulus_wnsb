@@ -53,16 +53,31 @@
                         </td>
                         <td style="white-space: nowrap;">{{ $u->created_at ? $u->created_at->format('d/m/Y') : '-' }}</td>
                         <td style="text-align: right;">
-                            @if($u->id !== auth()->id())
-                                <form action="{{ route('admin.users.toggle', $u->id) }}" method="POST" style="display: inline-block;">
-                                    @csrf
-                                    <button type="submit" class="btn-paroki btn-secondary btn-xs" title="Ubah Status Aktif/Non-aktif">
-                                        <i class="fa-solid fa-power-off"></i> {{ $u->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
-                                    </button>
-                                </form>
-                            @else
-                                <span style="font-size: 0.78rem; color: var(--color-text-secondary);">&mdash;</span>
-                            @endif
+                            <div class="table-actions-cell">
+                                <button type="button"
+                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                    data-modal-target="modalEditUser"
+                                    data-form-id="formEditUser"
+                                    data-action="{{ route('admin.users.update', $u->id) }}"
+                                    data-payload="{{ json_encode([
+                                        'role_id' => (string) $u->role_id,
+                                        'name' => $u->name,
+                                        'email' => $u->email,
+                                        'no_hp' => $u->no_hp ?? '',
+                                        'status_aktif' => (bool) $u->status_aktif,
+                                        'is_self' => $u->id === auth()->id(),
+                                    ]) }}">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </button>
+                                @if($u->id !== auth()->id())
+                                    <form action="{{ route('admin.users.toggle', $u->id) }}" method="POST" style="display: inline-block;">
+                                        @csrf
+                                        <button type="submit" class="btn-paroki btn-secondary btn-xs" title="Ubah Status Aktif/Non-aktif">
+                                            <i class="fa-solid fa-power-off"></i> {{ $u->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @endforeach
@@ -127,6 +142,70 @@
             <div class="modal-footer-paroki">
                 <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalTambahUser">Batal</button>
                 <button type="submit" class="btn-paroki btn-primary">Daftarkan Pengguna</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Pengguna -->
+<div id="modalEditUser" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki modal-sm" role="dialog" aria-modal="true" aria-labelledby="titleEditUser">
+        <div class="modal-header-paroki">
+            <h3 id="titleEditUser" class="modal-title-paroki">Edit Akun Pengguna</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalEditUser" aria-label="Tutup">&times;</button>
+        </div>
+
+        <form id="formEditUser" action="#" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div data-self-protected-notice style="display: none; font-size: 0.8rem; padding: 0.6rem 0.75rem; margin-bottom: 0.85rem; border-radius: var(--radius-md); background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); color: var(--color-text-secondary);">
+                <i class="fa-solid fa-shield-halved" style="color: var(--color-accent);"></i>
+                Anda sedang mengedit akun sendiri. Peran Admin dan status aktif akun sendiri tetap dilindungi.
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_user_role_id">Peran Otorisasi (Role) *</label>
+                <select name="role_id" id="edit_user_role_id" class="form-control" required>
+                    <option value="">-- Pilih Peran Pengguna --</option>
+                    @foreach($roles as $r)
+                        <option value="{{ $r->id }}">{{ $r->display_name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_user_name">Nama Lengkap Pengguna *</label>
+                <input type="text" name="name" id="edit_user_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_user_email">Alamat Email Login *</label>
+                <input type="email" name="email" id="edit_user_email" class="form-control" required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="edit_user_password">Kata Sandi Baru (Opsional)</label>
+                    <input type="password" name="password" id="edit_user_password" class="form-control" minlength="8" placeholder="Kosongkan jika tetap">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit_user_no_hp">Nomor HP / WhatsApp</label>
+                    <input type="text" name="no_hp" id="edit_user_no_hp" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="status_aktif" value="1">
+                    <span style="font-size: 0.875rem; font-weight: 600;">Status Akun Aktif (Dapat Login)</span>
+                </label>
+            </div>
+
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalEditUser">Batal</button>
+                <button type="submit" class="btn-paroki btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>

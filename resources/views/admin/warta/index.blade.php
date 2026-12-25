@@ -55,6 +55,21 @@
                                 <a href="{{ route('public.warta.download', $w->id) }}" class="btn-paroki btn-secondary btn-xs" title="Unduh File">
                                     <i class="fa-solid fa-download"></i> Unduh
                                 </a>
+                                <button type="button"
+                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                    data-modal-target="modalEditWarta"
+                                    data-form-id="formEditWarta"
+                                    data-action="{{ route('admin.warta.update', $w->id) }}"
+                                    data-payload="{{ json_encode([
+                                        'judul' => $w->judul,
+                                        'edisi' => $w->edisi,
+                                        'tanggal_terbit' => $w->tanggal_terbit ? $w->tanggal_terbit->format('Y-m-d') : '',
+                                        'deskripsi' => $w->deskripsi ?? '',
+                                        'status' => $w->status,
+                                        'current_file' => $w->file_path ? basename($w->file_path) : '-',
+                                    ]) }}">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </button>
                                 <form action="{{ route('admin.warta.destroy', $w->id) }}" method="POST" data-confirm="Hapus berkas warta paroki ini?" style="display: inline-block;">
                                     @csrf
                                     @method('DELETE')
@@ -129,6 +144,63 @@
             <div class="modal-footer-paroki">
                 <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalUnggahWarta">Batal</button>
                 <button type="submit" class="btn-paroki btn-primary">Unggah &amp; Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Warta Paroki -->
+<div id="modalEditWarta" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleEditWarta">
+        <div class="modal-header-paroki">
+            <h3 id="titleEditWarta" class="modal-title-paroki">Edit Warta Paroki</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalEditWarta" aria-label="Tutup">&times;</button>
+        </div>
+
+        <form id="formEditWarta" action="#" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <div class="form-group">
+                <label class="form-label" for="edit_warta_judul">Judul Warta *</label>
+                <input type="text" name="judul" id="edit_warta_judul" class="form-control" required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="edit_warta_edisi">Edisi / Minggu Liturgi *</label>
+                    <input type="text" name="edisi" id="edit_warta_edisi" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit_warta_tanggal_terbit">Tanggal Terbit *</label>
+                    <input type="date" name="tanggal_terbit" id="edit_warta_tanggal_terbit" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_warta_file_pdf">Ganti Berkas PDF (Opsional, Maks 15 MB)</label>
+                <input type="file" name="file_pdf" id="edit_warta_file_pdf" class="form-control" accept="application/pdf">
+                <div style="font-size: 0.775rem; color: var(--color-text-secondary); margin-top: 0.35rem;">
+                    Berkas saat ini: <strong data-edit-text="current_file">-</strong>. Kosongkan jika tetap memakai berkas lama.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="edit_warta_deskripsi">Deskripsi Singkat / Catatan Edisi</label>
+                <textarea name="deskripsi" id="edit_warta_deskripsi" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="edit_warta_status">Status Publikasi *</label>
+                <select name="status" id="edit_warta_status" class="form-control" required>
+                    <option value="published">Langsung Terbitkan (Published)</option>
+                    <option value="draft">Simpan Draft / Arsip</option>
+                </select>
+            </div>
+
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalEditWarta">Batal</button>
+                <button type="submit" class="btn-paroki btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>

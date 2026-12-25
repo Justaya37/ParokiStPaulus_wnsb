@@ -100,21 +100,25 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
         // Petugas Liturgi
         Route::get('/petugas-liturgi', [AdminSekretariatController::class, 'petugasIndex'])->name('petugas.index');
         Route::post('/petugas-liturgi', [AdminSekretariatController::class, 'petugasStore'])->name('petugas.store');
+        Route::put('/petugas-liturgi/{id}', [AdminSekretariatController::class, 'petugasUpdate'])->whereNumber('id')->name('petugas.update');
         Route::delete('/petugas-liturgi/{id}', [AdminSekretariatController::class, 'petugasDestroy'])->name('petugas.destroy');
 
         // Agenda Kegiatan
         Route::get('/agenda-kegiatan', [AdminSekretariatController::class, 'agendaIndex'])->name('agenda.index');
         Route::post('/agenda-kegiatan', [AdminSekretariatController::class, 'agendaStore'])->name('agenda.store');
+        Route::put('/agenda-kegiatan/{id}', [AdminSekretariatController::class, 'agendaUpdate'])->whereNumber('id')->name('agenda.update');
         Route::delete('/agenda-kegiatan/{id}', [AdminSekretariatController::class, 'agendaDestroy'])->name('agenda.destroy');
 
         // Warta Paroki
         Route::get('/warta-paroki', [AdminSekretariatController::class, 'wartaIndex'])->name('warta.index');
         Route::post('/warta-paroki', [AdminSekretariatController::class, 'wartaStore'])->name('warta.store');
+        Route::put('/warta-paroki/{id}', [AdminSekretariatController::class, 'wartaUpdate'])->whereNumber('id')->name('warta.update');
         Route::delete('/warta-paroki/{id}', [AdminSekretariatController::class, 'wartaDestroy'])->name('warta.destroy');
 
         // Manajemen Pengguna
         Route::get('/manajemen-pengguna', [AdminSekretariatController::class, 'usersIndex'])->name('users.index');
         Route::post('/manajemen-pengguna', [AdminSekretariatController::class, 'usersStore'])->name('users.store');
+        Route::put('/manajemen-pengguna/{id}', [AdminSekretariatController::class, 'usersUpdate'])->whereNumber('id')->name('users.update');
         Route::post('/manajemen-pengguna/{id}/toggle', [AdminSekretariatController::class, 'usersToggleStatus'])->name('users.toggle');
 
         // Audit & Error Logs (3 Tab Monitoring)
@@ -146,6 +150,7 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
         // Sejarah
         Route::get('/sejarah-paroki', [MasterDataController::class, 'sejarahIndex'])->name('sejarah.index');
         Route::post('/sejarah-paroki', [MasterDataController::class, 'sejarahStore'])->name('sejarah.store');
+        Route::put('/sejarah-paroki/{id}', [MasterDataController::class, 'sejarahUpdate'])->whereNumber('id')->name('sejarah.update');
         Route::delete('/sejarah-paroki/{id}', [MasterDataController::class, 'sejarahDestroy'])->name('sejarah.destroy');
 
         // Arsitektur & Simbol

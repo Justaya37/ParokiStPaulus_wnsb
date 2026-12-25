@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class AdminSekretariatController extends Controller
 {
@@ -128,6 +129,26 @@ class AdminSekretariatController extends Controller
         return redirect()->route('admin.petugas.index')->with('success', 'Penugasan petugas liturgi berhasil disimpan.');
     }
 
+    public function petugasUpdate(Request $request, $id)
+    {
+        $item = JadwalPetugasLiturgi::findOrFail($id);
+        $old = $item->toArray();
+
+        $data = $request->validate([
+            'jadwal_ekaristi_id' => 'required|exists:jadwal_ekaristis,id',
+            'liturgi_peran_id' => 'required|exists:liturgi_perans,id',
+            'lingkungan_id' => 'nullable|exists:lingkungans,id',
+            'nama_petugas' => 'required|string|max:150',
+            'kontak' => 'nullable|string|max:50',
+            'catatan' => 'nullable|string',
+        ]);
+
+        $item->update($data);
+        AuditLog::log('UPDATE', 'JadwalPetugasLiturgi', $item->id, $old, $item->toArray());
+
+        return redirect()->route('admin.petugas.index')->with('success', 'Penugasan petugas liturgi berhasil diperbarui.');
+    }
+
     public function petugasDestroy($id)
     {
         $item = JadwalPetugasLiturgi::findOrFail($id);
@@ -170,6 +191,32 @@ class AdminSekretariatController extends Controller
         AuditLog::log('CREATE', 'AgendaKegiatan', $agenda->id, null, $agenda->toArray());
 
         return redirect()->route('admin.agenda.index')->with('success', 'Agenda kegiatan berhasil dibuat.');
+    }
+
+    public function agendaUpdate(Request $request, $id)
+    {
+        $agenda = AgendaKegiatan::findOrFail($id);
+        $old = $agenda->toArray();
+
+        $data = $request->validate([
+            'nama_kegiatan' => 'required|string|max:200',
+            'kategori_kegiatan' => 'required|string|max:100',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
+            'waktu_mulai' => 'nullable',
+            'waktu_selesai' => 'nullable',
+            'lokasi' => 'required|string|max:200',
+            'deskripsi' => 'required|string',
+            'penyelenggara' => 'required|string|max:150',
+            'kontak_person' => 'nullable|string|max:100',
+        ]);
+
+        $data['is_aktif'] = $request->has('is_aktif');
+
+        $agenda->update($data);
+        AuditLog::log('UPDATE', 'AgendaKegiatan', $agenda->id, $old, $agenda->toArray());
+
+        return redirect()->route('admin.agenda.index')->with('success', 'Agenda kegiatan berhasil diperbarui.');
     }
 
     public function agendaDestroy($id)
@@ -222,6 +269,48 @@ class AdminSekretariatController extends Controller
         return redirect()->route('admin.warta.index')->with('success', 'Warta Paroki berhasil diunggah.');
     }
 
+    public function wartaUpdate(Request $request, $id)
+    {
+        $warta = WartaParoki::findOrFail($id);
+        $old = $warta->toArray();
+
+        $data = $request->validate([
+            'judul' => 'required|string|max:200',
+            'edisi' => 'required|string|max:100',
+            'tanggal_terbit' => 'required|date',
+            'deskripsi' => 'nullable|string',
+            'file_pdf' => 'nullable|file|mimes:pdf|max:15360', // Opsional saat edit
+            'status' => 'required|in:draft,published',
+        ]);
+
+        $updatePayload = [
+            'judul' => $data['judul'],
+            'edisi' => $data['edisi'],
+            'tanggal_terbit' => $data['tanggal_terbit'],
+            'deskripsi' => $data['deskripsi'] ?? null,
+            'status' => $data['status'],
+            'published_at' => $data['status'] === 'published'
+                ? ($warta->published_at ?? now())
+                : null,
+        ];
+
+        if ($request->hasFile('file_pdf')) {
+            $newPath = $request->file('file_pdf')->store('warta-paroki', 'public');
+            $oldPath = $warta->file_path;
+            $updatePayload['file_path'] = $newPath;
+            $updatePayload['file_size_bytes'] = $request->file('file_pdf')->getSize();
+
+            if ($oldPath && Storage::disk('public')->exists($oldPath)) {
+                Storage::disk('public')->delete($oldPath);
+            }
+        }
+
+        $warta->update($updatePayload);
+        AuditLog::log('UPDATE', 'WartaParoki', $warta->id, $old, $warta->toArray());
+
+        return redirect()->route('admin.warta.index')->with('success', 'Warta Paroki berhasil diperbarui.');
+    }
+
     public function wartaDestroy($id)
     {
         $warta = WartaParoki::findOrFail($id);
@@ -270,6 +359,62 @@ class AdminSekretariatController extends Controller
         AuditLog::log('CREATE', 'User', $user->id, null, ['name' => $user->name, 'email' => $user->email, 'role_id' => $user->role_id]);
 
         return redirect()->route('admin.users.index')->with('success', 'Akun pengguna berhasil didaftarkan.');
+    }
+
+    public function usersUpdate(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        $old = [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role_id' => $user->role_id,
+            'no_hp' => $user->no_hp,
+            'status_aktif' => $user->status_aktif,
+        ];
+
+        $allowedRoleIds = Role::where('name', '!=', 'guest')->pluck('id')->all();
+
+        $data = $request->validate([
+            'role_id' => ['required', Rule::in($allowedRoleIds)],
+            'name' => 'required|string|max:150',
+            'email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => 'nullable|string|min:8',
+            'no_hp' => 'nullable|string|max:30',
+        ]);
+
+        $newStatus = $request->has('status_aktif');
+
+        if ($user->id === auth()->id()) {
+            if ((int) $data['role_id'] !== (int) $user->role_id) {
+                return redirect()->back()->with('error', 'Anda tidak dapat menurunkan atau mengubah peran akun Anda sendiri.');
+            }
+            if (!$newStatus) {
+                return redirect()->back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
+            }
+        }
+
+        $user->name = $data['name'];
+        $user->email = $data['email'];
+        $user->no_hp = $data['no_hp'] ?? null;
+        $user->role_id = $data['role_id'];
+        $user->status_aktif = $newStatus;
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($data['password']);
+        }
+
+        $user->save();
+
+        AuditLog::log('UPDATE', 'User', $user->id, $old, [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role_id' => $user->role_id,
+            'no_hp' => $user->no_hp,
+            'status_aktif' => $user->status_aktif,
+            'password_changed' => $request->filled('password'),
+        ]);
+
+        return redirect()->route('admin.users.index')->with('success', 'Data akun pengguna berhasil diperbarui.');
     }
 
     public function usersToggleStatus($id)

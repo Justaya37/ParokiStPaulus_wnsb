@@ -927,11 +927,19 @@ p {
 .btn-sm {
   padding: 0.4rem 0.75rem;
   font-size: 0.8rem;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex-shrink: 0;
 }
 
 .btn-xs {
   padding: 0.3rem 0.55rem;
   font-size: 0.75rem;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1329,28 +1337,53 @@ input[type="radio"] {
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-left: auto;
+  max-width: 100%;
+}
+
+.search-form-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .search-input-wrap {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
 }
 
 .search-input-wrap .search-icon {
   position: absolute;
   left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--color-text-secondary);
   font-size: 0.825rem;
   pointer-events: none;
 }
 
 .search-input-wrap .form-control {
+  width: 100%;
+  min-width: 220px;
   padding-left: 2.2rem;
   padding-top: 0.48rem;
   padding-bottom: 0.48rem;
   font-size: 0.85rem;
-  min-width: 220px;
+}
+
+.search-submit-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  padding-inline: 16px;
 }
 
 .table-actions-cell {
@@ -1359,6 +1392,14 @@ input[type="radio"] {
   justify-content: flex-end;
   gap: 0.4rem;
   flex-wrap: nowrap;
+}
+
+.table-actions-cell .btn-paroki,
+.table-paroki .btn-paroki {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -2414,11 +2455,18 @@ nav[role="navigation"] svg {
     width: 100%;
     margin-left: 0;
   }
+  .search-form-bar {
+    flex: 1 1 100%;
+    width: 100%;
+  }
   .search-input-wrap {
     flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
   }
   .search-input-wrap .form-control {
     min-width: 0;
+    width: 100%;
   }
 }
 

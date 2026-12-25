@@ -28,7 +28,7 @@
     </div>
 
     <div class="toolbar-right-actions">
-        <form action="{{ route('komsos.berita.index') }}" method="GET" style="display: flex; align-items: center; gap: 0.5rem; flex: 1 1 auto;">
+        <form action="{{ route('komsos.berita.index') }}" method="GET" class="search-form-bar">
             @if(!empty($activeKategori))
                 <input type="hidden" name="kategori" value="{{ $activeKategori }}">
             @endif
@@ -36,7 +36,7 @@
                 <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
                 <input type="search" name="q" value="{{ $searchQuery }}" class="form-control" placeholder="Cari judul berita..." aria-label="Cari judul berita">
             </div>
-            <button type="submit" class="btn-paroki btn-secondary btn-sm">Cari</button>
+            <button type="submit" class="btn-paroki btn-secondary btn-sm search-submit-btn">Cari</button>
             @if($searchQuery !== '' || !empty($activeKategori))
                 <a href="{{ route('komsos.berita.index') }}" class="btn-paroki btn-secondary btn-sm" title="Reset Filter">Reset</a>
             @endif

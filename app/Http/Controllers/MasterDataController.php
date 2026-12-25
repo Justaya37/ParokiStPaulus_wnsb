@@ -80,6 +80,24 @@ class MasterDataController extends Controller
         return redirect()->route('master.sejarah.index')->with('success', 'Data linimasa sejarah berhasil ditambahkan.');
     }
 
+    public function sejarahUpdate(Request $request, $id)
+    {
+        $item = SejarahParoki::findOrFail($id);
+        $old = $item->toArray();
+
+        $data = $request->validate([
+            'tahun' => 'required|string|max:30',
+            'judul_peristiwa' => 'required|string|max:200',
+            'deskripsi' => 'required|string',
+            'urutan' => 'nullable|integer',
+        ]);
+
+        $item->update($data);
+        AuditLog::log('UPDATE', 'SejarahParoki', $item->id, $old, $item->toArray());
+
+        return redirect()->route('master.sejarah.index')->with('success', 'Data linimasa sejarah berhasil diperbarui.');
+    }
+
     public function sejarahDestroy($id)
     {
         $item = SejarahParoki::findOrFail($id);
