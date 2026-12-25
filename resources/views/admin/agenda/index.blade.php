@@ -3,20 +3,20 @@
 @section('title', 'Kelola Agenda Kegiatan')
 
 @section('content')
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+<div class="module-header">
     <div>
-        <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Agenda Kegiatan Pastoral</h1>
-        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.875rem;">
+        <h1 class="module-title">Agenda Kegiatan Pastoral</h1>
+        <p class="module-subtitle">
             Kalender acara retret, rapat dewan pastoral, perayaan sakramental, dan kegiatan umum paroki.
         </p>
     </div>
-    <button class="btn-paroki btn-primary" onclick="document.getElementById('modalTambahAgenda').style.display='flex'">
+    <button type="button" class="btn-paroki btn-primary" data-modal-open="modalTambahAgenda">
         <i class="fa-solid fa-plus"></i> Tambah Agenda
     </button>
 </div>
 
 <!-- Tabel Agenda -->
-<div class="card-paroki" style="padding: 0; overflow: hidden;">
+<div class="card-static" style="padding: 0; overflow: hidden;">
     <div class="table-responsive">
         <table class="table-paroki">
             <thead>
@@ -34,31 +34,31 @@
             <tbody>
                 @forelse($agendas as $ag)
                     <tr>
-                        <td>
-                            <strong>{{ $ag->nama_kegiatan }}</strong>
-                        </td>
+                        <td><strong style="color: var(--color-heading);">{{ $ag->nama_kegiatan }}</strong></td>
                         <td><span class="badge-paroki badge-stasi">{{ $ag->kategori_kegiatan }}</span></td>
-                        <td>
+                        <td style="white-space: nowrap;">
                             {{ $ag->tanggal_mulai ? $ag->tanggal_mulai->format('d/m/Y') : '-' }}
                             @if($ag->tanggal_selesai && $ag->tanggal_selesai != $ag->tanggal_mulai)
                                 &ndash; {{ $ag->tanggal_selesai->format('d/m/Y') }}
                             @endif
                         </td>
-                        <td>{{ $ag->waktu_mulai ? date('H:i', strtotime($ag->waktu_mulai)) . ' WIB' : '-' }}</td>
+                        <td style="white-space: nowrap;">{{ $ag->waktu_mulai ? date('H:i', strtotime($ag->waktu_mulai)) . ' WIB' : '-' }}</td>
                         <td>{{ $ag->lokasi }}</td>
                         <td>{{ $ag->penyelenggara }}</td>
                         <td>
                             @if($ag->is_aktif)
                                 <span class="badge-paroki badge-published">Aktif</span>
                             @else
-                                <span class="badge-paroki badge-draft">Non-Aktif</span>
+                                <span class="badge-paroki badge-neutral">Non-Aktif</span>
                             @endif
                         </td>
                         <td style="text-align: right;">
-                            <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" onsubmit="return confirm('Hapus agenda ini?');" style="display: inline-block;">
+                            <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" data-confirm="Hapus agenda ini?" style="display: inline-block;">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn-paroki btn-danger btn-sm" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                    <i class="fa-solid fa-trash"></i> Hapus
+                                </button>
                             </form>
                         </td>
                     </tr>
@@ -74,16 +74,16 @@
     </div>
 </div>
 
-<div style="margin-top: 1.5rem;">
-    {{ $agendas->links() }}
+<div style="margin-top: 1.25rem;">
+    {{ $agendas->links('vendor.pagination.paroki') }}
 </div>
 
 <!-- Modal Tambah Agenda -->
-<div id="modalTambahAgenda" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 1rem;">
-    <div class="card-paroki" style="width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 2rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.35rem; margin: 0; color: var(--color-primary);">Tambah Agenda Kegiatan</h3>
-            <button onclick="document.getElementById('modalTambahAgenda').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--color-text-secondary);">&times;</button>
+<div id="modalTambahAgenda" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleTambahAgenda">
+        <div class="modal-header-paroki">
+            <h3 id="titleTambahAgenda" class="modal-title-paroki">Tambah Agenda Kegiatan</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalTambahAgenda" aria-label="Tutup">&times;</button>
         </div>
 
         <form action="{{ route('admin.agenda.store') }}" method="POST">
@@ -93,7 +93,7 @@
                 <input type="text" name="nama_kegiatan" id="nama_kegiatan" class="form-control" required placeholder="Contoh: Rekoleksi Adven Dewan Paroki">
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label" for="kategori_kegiatan">Kategori *</label>
                     <input type="text" name="kategori_kegiatan" id="kategori_kegiatan" class="form-control" value="Pastoral" required>
@@ -102,9 +102,7 @@
                     <label class="form-label" for="penyelenggara">Penyelenggara *</label>
                     <input type="text" name="penyelenggara" id="penyelenggara" class="form-control" required placeholder="Contoh: Panitia Natal / OMK">
                 </div>
-            </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                     <label class="form-label" for="tanggal_mulai">Tanggal Mulai *</label>
                     <input type="date" name="tanggal_mulai" id="tanggal_mulai" class="form-control" required>
@@ -113,9 +111,7 @@
                     <label class="form-label" for="tanggal_selesai">Tanggal Selesai (Opsional)</label>
                     <input type="date" name="tanggal_selesai" id="tanggal_selesai" class="form-control">
                 </div>
-            </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                     <label class="form-label" for="waktu_mulai">Waktu Mulai</label>
                     <input type="time" name="waktu_mulai" id="waktu_mulai" class="form-control">
@@ -136,19 +132,18 @@
                 <input type="text" name="kontak_person" id="kontak_person" class="form-control" placeholder="08xxxxxxxxxx">
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 0;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                     <input type="checkbox" name="is_aktif" value="1" checked>
                     <span style="font-size: 0.875rem; font-weight: 600;">Aktifkan Publikasi Agenda</span>
                 </label>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
-                <button type="button" class="btn-paroki btn-secondary" onclick="document.getElementById('modalTambahAgenda').style.display='none'">Batal</button>
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalTambahAgenda">Batal</button>
                 <button type="submit" class="btn-paroki btn-primary">Simpan Agenda</button>
             </div>
         </form>
     </div>
 </div>
 @endsection
-

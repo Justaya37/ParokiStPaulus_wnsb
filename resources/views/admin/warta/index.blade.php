@@ -3,20 +3,20 @@
 @section('title', 'Kelola Warta Paroki')
 
 @section('content')
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+<div class="module-header">
     <div>
-        <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Warta Paroki Digital (PDF)</h1>
-        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.875rem;">
+        <h1 class="module-title">Warta Paroki Digital (PDF)</h1>
+        <p class="module-subtitle">
             Unggah dan kelola publikasi berkas digital Warta Paroki mingguan untuk umat.
         </p>
     </div>
-    <button class="btn-paroki btn-primary" onclick="document.getElementById('modalUnggahWarta').style.display='flex'">
+    <button type="button" class="btn-paroki btn-primary" data-modal-open="modalUnggahWarta">
         <i class="fa-solid fa-cloud-arrow-up"></i> Unggah Warta Paroki
     </button>
 </div>
 
 <!-- Tabel Warta -->
-<div class="card-paroki" style="padding: 0; overflow: hidden;">
+<div class="card-static" style="padding: 0; overflow: hidden;">
     <div class="table-responsive">
         <table class="table-paroki">
             <thead>
@@ -34,29 +34,35 @@
                 @forelse($wartas as $w)
                     <tr>
                         <td>
-                            <strong>{{ $w->judul }}</strong>
+                            <strong style="color: var(--color-heading);">{{ $w->judul }}</strong>
                             @if($w->deskripsi)
                                 <div style="font-size: 0.775rem; color: var(--color-text-secondary);">{{ Str::limit($w->deskripsi, 60) }}</div>
                             @endif
                         </td>
                         <td><span class="badge-paroki badge-utama">{{ $w->edisi }}</span></td>
-                        <td>{{ $w->tanggal_terbit ? $w->tanggal_terbit->format('d/m/Y') : '-' }}</td>
+                        <td style="white-space: nowrap;">{{ $w->tanggal_terbit ? $w->tanggal_terbit->format('d/m/Y') : '-' }}</td>
                         <td>{{ $w->formatted_file_size }}</td>
                         <td>{{ number_format($w->download_count) }} kali</td>
                         <td>
                             @if($w->status === 'published')
-                                <span class="badge-paroki badge-published">Published</span>
+                                <span class="badge-paroki badge-published">Diterbitkan</span>
                             @else
-                                <span class="badge-paroki badge-draft">Draft</span>
+                                <span class="badge-paroki badge-draft">Arsip</span>
                             @endif
                         </td>
                         <td style="text-align: right;">
-                            <a href="{{ route('public.warta.download', $w->id) }}" class="btn-paroki btn-secondary btn-sm" title="Unduh File"><i class="fa-solid fa-download"></i></a>
-                            <form action="{{ route('admin.warta.destroy', $w->id) }}" method="POST" onsubmit="return confirm('Hapus berkas warta paroki ini?');" style="display: inline-block;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-paroki btn-danger btn-sm" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                            <div class="table-actions-cell">
+                                <a href="{{ route('public.warta.download', $w->id) }}" class="btn-paroki btn-secondary btn-xs" title="Unduh File">
+                                    <i class="fa-solid fa-download"></i> Unduh
+                                </a>
+                                <form action="{{ route('admin.warta.destroy', $w->id) }}" method="POST" data-confirm="Hapus berkas warta paroki ini?" style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                        <i class="fa-solid fa-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -71,16 +77,16 @@
     </div>
 </div>
 
-<div style="margin-top: 1.5rem;">
-    {{ $wartas->links() }}
+<div style="margin-top: 1.25rem;">
+    {{ $wartas->links('vendor.pagination.paroki') }}
 </div>
 
 <!-- Modal Unggah Warta -->
-<div id="modalUnggahWarta" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 1rem;">
-    <div class="card-paroki" style="width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 2rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.35rem; margin: 0; color: var(--color-primary);">Unggah Warta Paroki Baru</h3>
-            <button onclick="document.getElementById('modalUnggahWarta').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--color-text-secondary);">&times;</button>
+<div id="modalUnggahWarta" class="modal-backdrop-paroki" aria-hidden="true">
+    <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleUnggahWarta">
+        <div class="modal-header-paroki">
+            <h3 id="titleUnggahWarta" class="modal-title-paroki">Unggah Warta Paroki Baru</h3>
+            <button type="button" class="modal-close-btn" data-modal-close="modalUnggahWarta" aria-label="Tutup">&times;</button>
         </div>
 
         <form action="{{ route('admin.warta.store') }}" method="POST" enctype="multipart/form-data">
@@ -90,7 +96,7 @@
                 <input type="text" name="judul" id="judul" class="form-control" required placeholder="Contoh: Warta Paroki Santo Paulus Wonosobo">
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label" for="edisi">Edisi / Minggu Liturgi *</label>
                     <input type="text" name="edisi" id="edisi" class="form-control" required placeholder="Contoh: Minggu Biasa XXXII - Th. B">
@@ -112,7 +118,7 @@
                 <textarea name="deskripsi" id="deskripsi" class="form-control" rows="3" placeholder="Rangkuman pengumuman utama edisi ini..."></textarea>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" for="status">Status Publikasi *</label>
                 <select name="status" id="status" class="form-control" required>
                     <option value="published">Langsung Terbitkan (Published)</option>
@@ -120,12 +126,11 @@
                 </select>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
-                <button type="button" class="btn-paroki btn-secondary" onclick="document.getElementById('modalUnggahWarta').style.display='none'">Batal</button>
-                <button type="submit" class="btn-paroki btn-primary">Unggah & Simpan</button>
+            <div class="modal-footer-paroki">
+                <button type="button" class="btn-paroki btn-secondary" data-modal-close="modalUnggahWarta">Batal</button>
+                <button type="submit" class="btn-paroki btn-primary">Unggah &amp; Simpan</button>
             </div>
         </form>
     </div>
 </div>
 @endsection
-

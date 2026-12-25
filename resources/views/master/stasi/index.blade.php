@@ -3,23 +3,25 @@
 @section('title', 'Data Master: 7 Stasi Paroki')
 
 @section('content')
-<div style="margin-bottom: 1.5rem;">
-    <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Data Master: 7 Stasi Paroki</h1>
-    <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.875rem;">
-        Kelola informasi gereja stasi, lokasi desa/kecamatan, jarak tempuh, dan kapasitas umat 7 Stasi Paroki.
-    </p>
+<div class="module-header">
+    <div>
+        <h1 class="module-title">Data Master: 7 Stasi Paroki</h1>
+        <p class="module-subtitle">
+            Kelola informasi gereja stasi, lokasi desa/kecamatan, jarak tempuh, dan kapasitas umat 7 Stasi Paroki.
+        </p>
+    </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem;">
     @foreach($stasis as $s)
-        <div class="card-paroki">
+        <div class="card-static">
             <form action="{{ route('master.stasi.update', $s->id) }}" method="POST">
                 @csrf
                 @method('PUT')
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <span class="badge-paroki badge-stasi" style="font-size: 0.85rem;">Stasi Paroki</span>
-                    <button type="submit" class="btn-paroki btn-secondary btn-sm">
+                    <span class="badge-paroki badge-stasi" style="font-size: 0.825rem;">Stasi Paroki</span>
+                    <button type="submit" class="btn-paroki btn-secondary btn-xs">
                         <i class="fa-solid fa-floppy-disk"></i> Simpan
                     </button>
                 </div>
@@ -29,7 +31,7 @@
                     <input type="text" name="nama_stasi" class="form-control" value="{{ $s->nama_stasi }}" required>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label">Nama Pelindung *</label>
                         <input type="text" name="nama_pelindung" class="form-control" value="{{ $s->nama_pelindung }}" required>
@@ -41,16 +43,16 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Lokasi Desa & Kecamatan *</label>
+                    <label class="form-label">Lokasi Desa &amp; Kecamatan *</label>
                     <input type="text" name="lokasi_desa_kecamatan" class="form-control" value="{{ $s->lokasi_desa_kecamatan }}" required>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-                    <div class="form-group">
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label">Nama Ketua Stasi</label>
                         <input type="text" name="ketua_stasi" class="form-control" value="{{ $s->ketua_stasi }}">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label">Kapasitas Umat</label>
                         <input type="number" name="kapasitas_umat" class="form-control" value="{{ $s->kapasitas_umat }}">
                     </div>
@@ -60,4 +62,3 @@
     @endforeach
 </div>
 @endsection
-

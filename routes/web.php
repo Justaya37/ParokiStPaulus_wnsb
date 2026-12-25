@@ -122,7 +122,8 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
         // Pastor & Penugasan
         Route::get('/pastor', [MasterDataController::class, 'pastorIndex'])->name('pastor.index');
         Route::post('/pastor', [MasterDataController::class, 'pastorStore'])->name('pastor.store');
-        Route::post('/pastor/{pastorId}/pelayanan', [MasterDataController::class, 'pastorPelayananStore'])->name('pastor.pelayanan.store');
+        Route::put('/pastor/{id}', [MasterDataController::class, 'pastorUpdate'])->whereNumber('id')->name('pastor.update');
+        Route::post('/pastor/{pastorId}/pelayanan', [MasterDataController::class, 'pastorPelayananStore'])->whereNumber('pastorId')->name('pastor.pelayanan.store');
 
         // Lingkungan (14)
         Route::get('/lingkungan', [MasterDataController::class, 'lingkunganIndex'])->name('lingkungan.index');
@@ -151,6 +152,7 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
         Route::post('/berita', [TimKomsosController::class, 'beritaStore'])->name('berita.store');
         Route::get('/berita/{id}/edit', [TimKomsosController::class, 'beritaEdit'])->name('berita.edit');
         Route::put('/berita/{id}', [TimKomsosController::class, 'beritaUpdate'])->name('berita.update');
+        Route::patch('/berita/{id}/toggle-status', [TimKomsosController::class, 'beritaToggleStatus'])->whereNumber('id')->name('berita.toggle_status');
         Route::delete('/berita/{id}', [TimKomsosController::class, 'beritaDestroy'])->name('berita.destroy');
 
         // Kategori Berita

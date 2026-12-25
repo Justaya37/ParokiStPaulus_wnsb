@@ -3,19 +3,21 @@
 @section('title', 'Data Master: Profil Paroki')
 
 @section('content')
-<div style="margin-bottom: 1.5rem;">
-    <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Data Master: Profil Paroki</h1>
-    <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.875rem;">
-        Kelola identitas resmi, alamat, kontak, serta visi & misi Paroki Santo Paulus Wonosobo.
-    </p>
+<div class="module-header">
+    <div>
+        <h1 class="module-title">Data Master: Profil Paroki</h1>
+        <p class="module-subtitle">
+            Kelola identitas resmi, alamat, kontak, serta visi &amp; misi Paroki Santo Paulus Wonosobo.
+        </p>
+    </div>
 </div>
 
-<div class="card-paroki" style="max-width: 900px; padding: 2.25rem;">
+<div class="card-static" style="max-width: 900px; padding: 2rem;">
     <form action="{{ route('master.profil.update') }}" method="POST">
         @csrf
         @method('PUT')
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+        <div class="form-grid-2">
             <div class="form-group">
                 <label class="form-label" for="nama_paroki">Nama Paroki *</label>
                 <input type="text" name="nama_paroki" id="nama_paroki" class="form-control" value="{{ old('nama_paroki', $profil->nama_paroki) }}" required>
@@ -25,9 +27,7 @@
                 <label class="form-label" for="keuskupan">Keuskupan Induk *</label>
                 <input type="text" name="keuskupan" id="keuskupan" class="form-control" value="{{ old('keuskupan', $profil->keuskupan) }}" required>
             </div>
-        </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
             <div class="form-group">
                 <label class="form-label" for="pelindung">Nama Pelindung *</label>
                 <input type="text" name="pelindung" id="pelindung" class="form-control" value="{{ old('pelindung', $profil->pelindung) }}" required>
@@ -44,7 +44,7 @@
             <textarea name="alamat" id="alamat" class="form-control" rows="2" required>{{ old('alamat', $profil->alamat) }}</textarea>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem 1.25rem;">
             <div class="form-group">
                 <label class="form-label" for="telepon">Nomor Telepon Sekretariat</label>
                 <input type="text" name="telepon" id="telepon" class="form-control" value="{{ old('telepon', $profil->telepon) }}">
@@ -71,19 +71,19 @@
             <textarea name="sambutan_pastor" id="sambutan_pastor" class="form-control" rows="3">{{ old('sambutan_pastor', $profil->sambutan_pastor) }}</textarea>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
-            <div class="form-group">
+        <div class="form-grid-2">
+            <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" for="visi">Visi Pastoral Paroki</label>
                 <textarea name="visi" id="visi" class="form-control" rows="4">{{ old('visi', $profil->visi) }}</textarea>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" for="misi">Misi Pastoral Paroki</label>
                 <textarea name="misi" id="misi" class="form-control" rows="4">{{ old('misi', $profil->misi) }}</textarea>
             </div>
         </div>
 
-        <div style="text-align: right; margin-top: 1.5rem;">
+        <div style="text-align: right; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
             <button type="submit" class="btn-paroki btn-primary">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Profil
             </button>
@@ -91,4 +91,3 @@
     </form>
 </div>
 @endsection
-

@@ -16,10 +16,29 @@ class TimKomsosController extends Controller
     // ==========================================
     // 1. BERITA PAROKI
     // ==========================================
-    public function beritaIndex()
+    public function beritaIndex(Request $request)
     {
-        $beritas = Berita::with('kategori', 'author')->latest()->paginate(15);
-        return view('komsos.berita.index', compact('beritas'));
+        $kategoris = KategoriBerita::orderBy('nama_kategori', 'asc')->get();
+        $activeKategori = $request->query('kategori');
+        $searchQuery = trim((string) $request->query('q', ''));
+
+        $beritas = Berita::with('kategori', 'author')
+            ->when($activeKategori, function ($query, $kategoriSlug) {
+                $query->whereHas('kategori', function ($q) use ($kategoriSlug) {
+                    $q->where('slug', $kategoriSlug)->orWhere('id', $kategoriSlug);
+                });
+            })
+            ->when($searchQuery !== '', function ($query) use ($searchQuery) {
+                $query->where(function ($q) use ($searchQuery) {
+                    $q->where('judul', 'like', "%{$searchQuery}%")
+                        ->orWhere('ringkasan', 'like', "%{$searchQuery}%");
+                });
+            })
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('komsos.berita.index', compact('beritas', 'kategoris', 'activeKategori', 'searchQuery'));
     }
 
     public function beritaCreate()
@@ -113,6 +132,28 @@ class TimKomsosController extends Controller
 
         AuditLog::log('DELETE', 'Berita', $id, $old, null);
         return redirect()->route('komsos.berita.index')->with('success', 'Warta berita berhasil dihapus.');
+    }
+
+    public function beritaToggleStatus($id)
+    {
+        $berita = Berita::findOrFail($id);
+        $old = $berita->toArray();
+
+        $nextStatus = $berita->status === 'published' ? 'draft' : 'published';
+        $payload = ['status' => $nextStatus];
+
+        if ($nextStatus === 'published' && !$berita->published_at) {
+            $payload['published_at'] = now();
+        }
+
+        $berita->update($payload);
+        AuditLog::log('UPDATE', 'Berita', $berita->id, $old, $berita->toArray());
+
+        $message = $nextStatus === 'published'
+            ? 'Berita berhasil dipublikasikan ke website.'
+            : 'Berita berhasil diarsipkan.';
+
+        return redirect()->back()->with('success', $message);
     }
 
     // ==========================================

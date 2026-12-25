@@ -3,14 +3,16 @@
 @section('title', 'Edit Renungan Gembala')
 
 @section('content')
-<div style="margin-bottom: 1.5rem;">
-    <a href="{{ route('romo.renungan.index') }}" style="color: var(--color-secondary); font-size: 0.875rem; text-decoration: none; display: inline-block; margin-bottom: 0.5rem;">
-        <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Renungan
-    </a>
-    <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Sunting Sapaan Gembala</h1>
+<div class="module-header">
+    <div>
+        <a href="{{ route('romo.renungan.index') }}" style="color: var(--color-link); font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Renungan
+        </a>
+        <h1 class="module-title">Sunting Sapaan Gembala</h1>
+    </div>
 </div>
 
-<div class="card-paroki" style="max-width: 860px; padding: 2.25rem;">
+<div class="card-static" style="max-width: 860px; padding: 2rem;">
     <form action="{{ route('romo.renungan.update', $renungan->id) }}" method="POST">
         @csrf
         @method('PUT')
@@ -20,7 +22,7 @@
             <input type="text" name="judul" id="judul" class="form-control" value="{{ old('judul', $renungan->judul) }}" required>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+        <div class="form-grid-2">
             <div class="form-group">
                 <label class="form-label" for="ayat_bacaan">Ayat / Perikop Kitab Suci</label>
                 <input type="text" name="ayat_bacaan" id="ayat_bacaan" class="form-control" value="{{ old('ayat_bacaan', $renungan->ayat_bacaan) }}">
@@ -40,12 +42,12 @@
         <div class="form-group">
             <label class="form-label" for="status">Status Publikasi *</label>
             <select name="status" id="status" class="form-control" required>
-                <option value="draft" {{ old('status', $renungan->status) === 'draft' ? 'selected' : '' }}>Draft</option>
-                <option value="published" {{ old('status', $renungan->status) === 'published' ? 'selected' : '' }}>Published (Tampil di Website Publik)</option>
+                <option value="draft" {{ old('status', $renungan->status) === 'draft' ? 'selected' : '' }}>Arsip / Draft</option>
+                <option value="published" {{ old('status', $renungan->status) === 'published' ? 'selected' : '' }}>Diterbitkan (Tampil di Website Publik)</option>
             </select>
         </div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
             <a href="{{ route('romo.renungan.index') }}" class="btn-paroki btn-secondary">Batal</a>
             <button type="submit" class="btn-paroki btn-primary">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
@@ -54,4 +56,3 @@
     </form>
 </div>
 @endsection
-

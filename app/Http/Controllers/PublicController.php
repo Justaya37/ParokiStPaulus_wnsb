@@ -110,7 +110,7 @@ class PublicController extends Controller
     public function pastor()
     {
         $pastors = Pastor::with('pelayanans')
-            ->orderBy('urutan', 'asc')
+            ->ordered()
             ->get();
 
         return view('public.pastor', compact('pastors'));

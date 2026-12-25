@@ -3,18 +3,18 @@
 @section('title', $agenda->nama_kegiatan . ' - Paroki Santo Paulus Wonosobo')
 
 @section('content')
-<div style="background-color: var(--color-primary); color: var(--color-white); padding: 3rem 0;">
+<div class="public-page-header">
     <div class="container" style="max-width: 860px;">
-        <a href="{{ route('public.agenda') }}" style="color: var(--color-accent); font-size: 0.875rem; text-decoration: none; margin-bottom: 0.75rem; display: inline-block;">
+        <a href="{{ route('public.agenda') }}" class="public-back-link">
             <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Agenda
         </a>
-        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-            <span class="badge-paroki badge-utama" style="background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.25);">{{ $agenda->kategori_kegiatan }}</span>
+        <div style="margin-bottom: 0.35rem;">
+            <span class="public-header-badge">{{ $agenda->kategori_kegiatan }}</span>
         </div>
-        <h1 style="color: var(--color-white); font-size: 2.25rem; margin-bottom: 0.75rem;">{{ $agenda->nama_kegiatan }}</h1>
-        <div style="font-size: 0.95rem; color: #E2D9CF;">
-            Penyelenggara: <strong>{{ $agenda->penyelenggara }}</strong>
-        </div>
+        <h1 style="font-size: 2.15rem; margin-bottom: 0.65rem;">{{ $agenda->nama_kegiatan }}</h1>
+        <p style="font-size: 0.95rem;">
+            Penyelenggara: <strong style="color: #FFFFFF;">{{ $agenda->penyelenggara }}</strong>
+        </p>
     </div>
 </div>
 
@@ -22,8 +22,8 @@
     <!-- Informasi Waktu & Tempat Card -->
     <div class="card-surface" style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
         <div>
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-secondary);">Tanggal:</div>
-            <div style="font-size: 1rem; font-weight: 600; color: var(--color-primary);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.2rem;">Tanggal:</div>
+            <div style="font-size: 1rem; font-weight: 600; color: var(--color-heading);">
                 {{ $agenda->tanggal_mulai ? $agenda->tanggal_mulai->isoFormat('dddd, D MMMM Y') : '' }}
                 @if($agenda->tanggal_selesai && $agenda->tanggal_selesai != $agenda->tanggal_mulai)
                     &ndash; {{ $agenda->tanggal_selesai->isoFormat('D MMMM Y') }}
@@ -31,29 +31,28 @@
             </div>
         </div>
         <div>
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-secondary);">Waktu:</div>
-            <div style="font-size: 1rem; font-weight: 600; color: var(--color-primary);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.2rem;">Waktu:</div>
+            <div style="font-size: 1rem; font-weight: 600; color: var(--color-heading);">
                 {{ $agenda->waktu_mulai ? date('H:i', strtotime($agenda->waktu_mulai)) . ' WIB' : 'Menyesuaikan' }}
             </div>
         </div>
         <div>
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-secondary);">Lokasi:</div>
-            <div style="font-size: 1rem; font-weight: 600; color: var(--color-primary);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.2rem;">Lokasi:</div>
+            <div style="font-size: 1rem; font-weight: 600; color: var(--color-heading);">
                 {{ $agenda->lokasi }}
             </div>
         </div>
     </div>
 
     <!-- Deskripsi Lengkap -->
-    <div class="card-paroki" style="padding: 2rem; line-height: 1.8; font-size: 1.05rem;">
+    <div class="card-static" style="padding: 2rem; line-height: 1.8; font-size: 1.025rem;">
         {!! nl2br(e($agenda->deskripsi)) !!}
     </div>
 
     @if($agenda->kontak_person)
         <div class="card-surface" style="margin-top: 1.5rem; font-size: 0.9rem;">
-            <i class="fa-solid fa-phone" style="color: var(--color-secondary); margin-right: 0.5rem;"></i> Kontak Informasi / Narahubung: <strong>{{ $agenda->kontak_person }}</strong>
+            <i class="fa-solid fa-phone" style="color: var(--color-accent); margin-right: 0.5rem;"></i> Kontak Informasi / Narahubung: <strong>{{ $agenda->kontak_person }}</strong>
         </div>
     @endif
 </div>
 @endsection
-

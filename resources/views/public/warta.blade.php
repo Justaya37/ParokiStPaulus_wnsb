@@ -4,20 +4,20 @@
 
 @section('content')
 <!-- Header -->
-<div style="background-color: var(--color-primary); color: var(--color-white); padding: 3.5rem 0;">
+<div class="public-page-header">
     <div class="container">
-        <span class="badge-paroki badge-utama" style="margin-bottom: 0.5rem; background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.25);">Publikasi Resmi</span>
-        <h1 style="color: var(--color-white); font-size: 2.5rem; margin-bottom: 0.5rem;">Arsip Warta Paroki (PDF)</h1>
-        <p style="color: #E2D9CF; font-size: 1.1rem; max-width: 650px;">
+        <span class="public-header-badge">Publikasi Resmi</span>
+        <h1>Arsip Warta Paroki (PDF)</h1>
+        <p>
             Unduh lembaran Warta Paroki mingguan resmi berisi intensi misa, pengumuman dewan paroki, dan laporan pastoral.
         </p>
     </div>
 </div>
 
 <div class="container section-py">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-bottom: 2.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
         @forelse($wartas as $w)
-            <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--color-secondary);">
+            <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--color-primary);">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
                         <span class="badge-paroki badge-utama">Edisi: {{ $w->edisi }}</span>
@@ -26,7 +26,7 @@
                         </span>
                     </div>
 
-                    <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">{{ $w->judul }}</h3>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--color-heading);">{{ $w->judul }}</h3>
 
                     @if($w->deskripsi)
                         <p style="font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
@@ -58,4 +58,3 @@
     </div>
 </div>
 @endsection
-

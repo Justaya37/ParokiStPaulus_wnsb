@@ -147,19 +147,13 @@ class MasterDataController extends Controller
     // ==========================================
     public function pastorIndex()
     {
-        $pastors = Pastor::with('pelayanans')->orderBy('urutan', 'asc')->get();
+        $pastors = Pastor::with('pelayanans')->ordered()->get();
         return view('master.pastor.index', compact('pastors'));
     }
 
     public function pastorStore(Request $request)
     {
-        $data = $request->validate([
-            'nama_lengkap' => 'required|string|max:150',
-            'gelar_sebutan' => 'nullable|string|max:50',
-            'status_pelayanan' => 'required|in:aktif,purnatugas,almarhum,pindah',
-            'keterangan' => 'nullable|string',
-            'urutan' => 'nullable|integer',
-        ]);
+        $data = $this->validatePastor($request);
 
         $pastor = Pastor::create($data);
         AuditLog::log('CREATE', 'Pastor', $pastor->id, null, $pastor->toArray());
@@ -167,15 +161,59 @@ class MasterDataController extends Controller
         return redirect()->route('master.pastor.index')->with('success', 'Data pastor berhasil ditambahkan.');
     }
 
+    public function pastorUpdate(Request $request, $id)
+    {
+        $pastor = Pastor::findOrFail($id);
+        $old = $pastor->toArray();
+
+        $data = $this->validatePastor($request);
+
+        $pastor->update($data);
+        AuditLog::log('UPDATE', 'Pastor', $pastor->id, $old, $pastor->toArray());
+
+        return redirect()->route('master.pastor.index')->with('success', 'Data pastor berhasil diperbarui.');
+    }
+
+    protected function validatePastor(Request $request): array
+    {
+        $currentYear = (int) date('Y');
+
+        return $request->validate([
+            'nama_lengkap' => 'required|string|max:150',
+            'gelar_sebutan' => 'nullable|string|max:50',
+            'tahun_mulai' => "required|integer|min:1930|max:{$currentYear}",
+            'tahun_selesai' => "nullable|integer|gte:tahun_mulai|max:{$currentYear}",
+            'keterangan' => 'nullable|string',
+            'urutan' => 'nullable|integer',
+        ], [
+            'nama_lengkap.required' => 'Nama lengkap pastor wajib diisi.',
+            'tahun_mulai.required' => 'Tahun mulai pelayanan wajib dipilih.',
+            'tahun_mulai.integer' => 'Tahun mulai harus berupa angka tahun yang valid.',
+            'tahun_mulai.min' => 'Tahun mulai pelayanan minimal tahun 1930.',
+            'tahun_mulai.max' => "Tahun mulai tidak boleh melebihi tahun {$currentYear}.",
+            'tahun_selesai.integer' => 'Tahun selesai harus berupa angka tahun yang valid.',
+            'tahun_selesai.gte' => 'Tahun selesai tidak boleh lebih kecil dari tahun mulai.',
+            'tahun_selesai.max' => "Tahun selesai tidak boleh melebihi tahun {$currentYear}.",
+        ]);
+    }
+
     public function pastorPelayananStore(Request $request, $pastorId)
     {
         $pastor = Pastor::findOrFail($pastorId);
+        $currentYear = (int) date('Y');
 
         $data = $request->validate([
             'jabatan' => 'required|string|max:100',
-            'tahun_mulai' => 'required|integer|min:1900|max:2100',
-            'tahun_selesai' => 'nullable|integer|gte:tahun_mulai',
+            'tahun_mulai' => "required|integer|min:1930|max:{$currentYear}",
+            'tahun_selesai' => "nullable|integer|gte:tahun_mulai|max:{$currentYear}",
             'catatan' => 'nullable|string',
+        ], [
+            'jabatan.required' => 'Nama jabatan pelayanan wajib diisi.',
+            'tahun_mulai.required' => 'Tahun mulai wajib diisi.',
+            'tahun_mulai.min' => 'Tahun mulai minimal 1930.',
+            'tahun_mulai.max' => "Tahun mulai tidak boleh melebihi tahun {$currentYear}.",
+            'tahun_selesai.gte' => 'Tahun selesai tidak boleh lebih kecil dari tahun mulai.',
+            'tahun_selesai.max' => "Tahun selesai tidak boleh melebihi tahun {$currentYear}.",
         ]);
 
         $pelayanan = $pastor->pelayanans()->create($data);
