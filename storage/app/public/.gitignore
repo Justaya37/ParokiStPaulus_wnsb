@@ -1,2 +1,8 @@
 *
 !.gitignore
+!galeri/
+!galeri/*
+!warta-paroki/
+!warta-paroki/*
+!berita/
+!berita/*

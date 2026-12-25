@@ -39,6 +39,40 @@ Route::name('public.')->group(function () {
 });
 
 // ==========================================
+// 1B. FALLBACK STORAGE ROUTE (WHEN SYMLINK public/storage IS UNAVAILABLE)
+// ==========================================
+Route::get('/storage/{path}', function (string $path) {
+    $normalized = str_replace('\\', '/', $path);
+
+    if ($normalized === '' || str_contains($normalized, "\0") || str_contains($normalized, '..')) {
+        abort(404);
+    }
+
+    $baseDir = realpath(storage_path('app/public'));
+    if ($baseDir === false) {
+        abort(404);
+    }
+
+    $fullPath = realpath($baseDir . DIRECTORY_SEPARATOR . ltrim($normalized, '/'));
+    if ($fullPath === false || !is_file($fullPath)) {
+        abort(404);
+    }
+
+    $basePrefix = rtrim($baseDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+    if (!str_starts_with($fullPath, $basePrefix)) {
+        abort(404);
+    }
+
+    if (str_starts_with(basename($fullPath), '.')) {
+        abort(404);
+    }
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('path', '.*')->name('storage.fallback');
+
+// ==========================================
 // 2. AUTENTIKASI (LOGIN & LOGOUT)
 // ==========================================
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
