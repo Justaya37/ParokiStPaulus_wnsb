@@ -10,6 +10,7 @@ use App\Models\KategoriBerita;
 use App\Models\Lingkungan;
 use App\Models\Pastor;
 use App\Models\PastorPelayanan;
+use App\Models\SejarahParoki;
 use App\Models\Stasi;
 use App\Models\User;
 use App\Models\WartaParoki;
@@ -280,5 +281,37 @@ class RbacFourRoleAndUxUpgradeTest extends TestCase
         $usersRes->assertSee('data-target="password"', false);
         $usersRes->assertSee('data-target="edit_user_password"', false);
         $usersRes->assertDontSee('onclick=', false);
+    }
+
+    public function test_sejarah_timeline_and_48_pastors_are_seeded_accurately(): void
+    {
+        $sejarahs = SejarahParoki::orderBy('urutan', 'asc')->get();
+        $this->assertCount(11, $sejarahs);
+        $this->assertSame('9 Agustus 1932', $sejarahs->first()->tahun);
+        $this->assertSame('Hari Jadi Paroki Wonosobo', $sejarahs->first()->judul_peristiwa);
+        $this->assertSame('2003', $sejarahs->last()->tahun);
+        $this->assertSame('Renovasi Pastoran & Aula Pertemuan', $sejarahs->last()->judul_peristiwa);
+
+        $pastors = Pastor::ordered()->get();
+        $this->assertCount(48, $pastors);
+
+        $activeNames = Pastor::whereNull('tahun_selesai')
+            ->orderBy('tahun_mulai', 'asc')
+            ->pluck('nama_lengkap')
+            ->all();
+        $this->assertSame([
+            'Rm. Matius Widyolestari, MSC',
+            'Rm. Paulus Edi Nugroho, MSC',
+        ], $activeNames);
+
+        $this->assertTrue($pastors->every(fn ($p) => $p->gelar_sebutan === 'Romo'));
+        $this->assertSame(0, PastorPelayanan::count());
+
+        $pubPastor = $this->get(route('public.pastor'));
+        $pubPastor->assertStatus(200);
+        $pubPastor->assertSee('Rm. Paulus Edi Nugroho, MSC');
+        $pubPastor->assertSee('Rm. Matius Widyolestari, MSC');
+        $pubPastor->assertSee('Rm. Dr. C. Damman, MSC');
+        $pubPastor->assertDontSee('Riwayat Periode Pelayanan:');
     }
 }
