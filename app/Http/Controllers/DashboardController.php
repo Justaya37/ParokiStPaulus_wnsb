@@ -41,12 +41,22 @@ class DashboardController extends Controller
             'total_users' => User::count(),
         ];
 
-        $recentAudits = AuditLog::with('user')->latest('created_at')->take(5)->get();
+        $recentAudits = $user->isSuperAdmin()
+            ? AuditLog::with('user')->latest('created_at')->take(5)->get()
+            : collect();
         $recentJadwals = JadwalEkaristi::with('stasi')->aktif()->take(5)->get();
+        $recentAgendas = AgendaKegiatan::aktif()->latest('tanggal_mulai')->take(4)->get();
         $recentRenungans = Renungan::latest()->take(4)->get();
         $recentBeritas = Berita::latest()->take(4)->get();
 
-        return view('dashboard.index', compact('stats', 'recentAudits', 'recentJadwals', 'recentRenungans', 'recentBeritas'));
+        return view('dashboard.index', compact(
+            'stats',
+            'recentAudits',
+            'recentJadwals',
+            'recentAgendas',
+            'recentRenungans',
+            'recentBeritas'
+        ));
     }
 }
 

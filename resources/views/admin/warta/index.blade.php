@@ -2,17 +2,29 @@
 
 @section('title', 'Kelola Warta Paroki')
 
+@php($canEditOperasional = auth()->user()->canManageOperasional())
+
 @section('content')
 <div class="module-header">
     <div>
         <h1 class="module-title">Warta Paroki Digital (PDF)</h1>
         <p class="module-subtitle">
-            Unggah dan kelola publikasi berkas digital Warta Paroki mingguan untuk umat.
+            @if($canEditOperasional)
+                Unggah dan kelola publikasi berkas digital Warta Paroki mingguan untuk umat.
+            @else
+                Pantauan dan arsip unduhan berkas digital Warta Paroki mingguan.
+            @endif
         </p>
     </div>
-    <button type="button" class="btn-paroki btn-primary" data-modal-open="modalUnggahWarta">
-        <i class="fa-solid fa-cloud-arrow-up"></i> Unggah Warta Paroki
-    </button>
+    @if($canEditOperasional)
+        <button type="button" class="btn-paroki btn-primary" data-modal-open="modalUnggahWarta">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Unggah Warta Paroki
+        </button>
+    @else
+        <span class="badge-paroki badge-stasi" style="padding: 0.4rem 0.75rem;">
+            <i class="fa-solid fa-eye"></i> Mode Pantauan (Read-Only)
+        </span>
+    @endif
 </div>
 
 <!-- Tabel Warta -->
@@ -55,28 +67,30 @@
                                 <a href="{{ route('public.warta.download', $w->id) }}" class="btn-paroki btn-secondary btn-xs" title="Unduh File">
                                     <i class="fa-solid fa-download"></i> Unduh
                                 </a>
-                                <button type="button"
-                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
-                                    data-modal-target="modalEditWarta"
-                                    data-form-id="formEditWarta"
-                                    data-action="{{ route('admin.warta.update', $w->id) }}"
-                                    data-payload="{{ json_encode([
-                                        'judul' => $w->judul,
-                                        'edisi' => $w->edisi,
-                                        'tanggal_terbit' => $w->tanggal_terbit ? $w->tanggal_terbit->format('Y-m-d') : '',
-                                        'deskripsi' => $w->deskripsi ?? '',
-                                        'status' => $w->status,
-                                        'current_file' => $w->file_path ? basename($w->file_path) : '-',
-                                    ]) }}">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit
-                                </button>
-                                <form action="{{ route('admin.warta.destroy', $w->id) }}" method="POST" data-confirm="Hapus berkas warta paroki ini?" style="display: inline-block;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
-                                        <i class="fa-solid fa-trash"></i> Hapus
+                                @if($canEditOperasional)
+                                    <button type="button"
+                                        class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                        data-modal-target="modalEditWarta"
+                                        data-form-id="formEditWarta"
+                                        data-action="{{ route('admin.warta.update', $w->id) }}"
+                                        data-payload="{{ json_encode([
+                                            'judul' => $w->judul,
+                                            'edisi' => $w->edisi,
+                                            'tanggal_terbit' => $w->tanggal_terbit ? $w->tanggal_terbit->format('Y-m-d') : '',
+                                            'deskripsi' => $w->deskripsi ?? '',
+                                            'status' => $w->status,
+                                            'current_file' => $w->file_path ? basename($w->file_path) : '-',
+                                        ]) }}">
+                                        <i class="fa-solid fa-pen-to-square"></i> Edit
                                     </button>
-                                </form>
+                                    <form action="{{ route('admin.warta.destroy', $w->id) }}" method="POST" data-confirm="Hapus berkas warta paroki ini?" style="display: inline-block;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                            <i class="fa-solid fa-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                @endif
                             </div>
                         </td>
                     </tr>
@@ -96,6 +110,7 @@
     {{ $wartas->links('vendor.pagination.paroki') }}
 </div>
 
+@if($canEditOperasional)
 <!-- Modal Unggah Warta -->
 <div id="modalUnggahWarta" class="modal-backdrop-paroki" aria-hidden="true">
     <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleUnggahWarta">
@@ -205,4 +220,5 @@
         </form>
     </div>
 </div>
+@endif
 @endsection

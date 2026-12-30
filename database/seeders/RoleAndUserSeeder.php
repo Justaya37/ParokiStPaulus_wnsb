@@ -11,22 +11,27 @@ class RoleAndUserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Seed Roles
+        // 1. Seed Roles (4 Role Pengelola + Guest)
         $roles = [
             [
+                'name' => 'super_admin',
+                'display_name' => 'Super Admin',
+                'deskripsi' => 'Akses eksklusif Audit & Error Log, Manajemen Pengguna, serta override penuh ke seluruh modul operasional dan media paroki.',
+            ],
+            [
                 'name' => 'admin_sekretariat',
-                'display_name' => 'Admin Sekretariat',
-                'deskripsi' => 'Pengelola administrasi umum, pengguna, jadwal peribadatan, dan data master paroki.',
+                'display_name' => 'Sekretariat',
+                'deskripsi' => 'Pengelola Full CRUD operasional paroki: jadwal ekaristi, petugas liturgi, agenda, warta, dan data master paroki.',
             ],
             [
                 'name' => 'romo_paroki',
                 'display_name' => 'Romo Paroki',
-                'deskripsi' => 'Imam paroki pembimbing rohani, pengelola sapaan renungan, dan pengawas data master.',
+                'deskripsi' => 'Imam paroki pengelola rubrik Renungan & Sapaan Gembala serta akses pantauan (Read-Only) modul paroki.',
             ],
             [
                 'name' => 'tim_komsos',
-                'display_name' => 'Tim Komsos / OMK',
-                'deskripsi' => 'Pengelola publikasi media warta berita, dokumentasi, dan galeri paroki.',
+                'display_name' => 'Komsos / OMK',
+                'deskripsi' => 'Pengelola publikasi berita, kategori berita, dan galeri dokumentasi Paroki & OMK.',
             ],
             [
                 'name' => 'guest',
@@ -39,6 +44,7 @@ class RoleAndUserSeeder extends Seeder
             Role::firstOrCreate(['name' => $r['name']], $r);
         }
 
+        $superAdminRole = Role::where('name', 'super_admin')->first();
         $adminRole = Role::where('name', 'admin_sekretariat')->first();
         $romoRole = Role::where('name', 'romo_paroki')->first();
         $komsosRole = Role::where('name', 'tim_komsos')->first();
@@ -48,6 +54,12 @@ class RoleAndUserSeeder extends Seeder
         $defaultPassword = env('INITIAL_APP_PASSWORD', 'ParokiWonosobo2026!');
 
         $seedUsers = [
+            [
+                'email' => 'superadmin@parokiwonosobo.org',
+                'role_id' => $superAdminRole->id,
+                'name' => 'Super Admin Paroki',
+                'no_hp' => '081234567800',
+            ],
             [
                 'email' => 'admin@parokiwonosobo.org',
                 'role_id' => $adminRole->id,
@@ -63,8 +75,14 @@ class RoleAndUserSeeder extends Seeder
             [
                 'email' => 'komsos@parokiwonosobo.org',
                 'role_id' => $komsosRole->id,
-                'name' => 'Tim Komsos & OMK Wonosobo',
+                'name' => 'Tim Komsos Paroki Wonosobo',
                 'no_hp' => '081234567892',
+            ],
+            [
+                'email' => 'omk@parokiwonosobo.org',
+                'role_id' => $komsosRole->id,
+                'name' => 'OMK Paroki Wonosobo',
+                'no_hp' => '081234567893',
             ],
         ];
 

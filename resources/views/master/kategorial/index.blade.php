@@ -12,16 +12,16 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1.25rem;">
+<div class="kategorial-admin-grid">
     @foreach($kategorials as $k)
         <div class="card-static">
             <form action="{{ route('master.kategorial.update', $k->id) }}" method="POST">
                 @csrf
                 @method('PUT')
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <span class="badge-paroki badge-utama" style="font-size: 0.825rem;">{{ $k->kode_organisasi }}</span>
-                    <button type="submit" class="btn-paroki btn-secondary btn-xs">
+                <div class="kategorial-card-header">
+                    <span class="badge-paroki badge-utama badge-location-wrap" style="font-size: 0.825rem;">{{ $k->formatted_kode }}</span>
+                    <button type="submit" class="btn-paroki btn-secondary btn-xs" style="flex-shrink: 0; white-space: nowrap;">
                         <i class="fa-solid fa-floppy-disk"></i> Simpan
                     </button>
                 </div>

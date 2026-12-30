@@ -30,5 +30,10 @@ class OrganisasiKategorial extends Model
             'urutan' => 'integer',
         ];
     }
+
+    public function getFormattedKodeAttribute(): string
+    {
+        return str_replace('_', ' ', (string) $this->kode_organisasi);
+    }
 }
 

@@ -14,7 +14,7 @@
 
 <!-- Statistik Ringkas Berdasarkan Wewenang (Tanpa Kalender Liturgi) -->
 <div class="stat-grid">
-    @if(auth()->user()->isAdminSekretariat())
+    @if(auth()->user()->canManageOperasional())
         <div class="stat-card">
             <div class="stat-card-body">
                 <div class="stat-card-label">Jadwal Misa Aktif</div>
@@ -48,19 +48,32 @@
             </div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-card-body">
-                <div class="stat-card-label">Pengguna Sistem</div>
-                <div class="stat-card-value">{{ $stats['total_users'] }}</div>
-                <a href="{{ route('admin.users.index') }}" class="stat-card-link">Manajemen Akun &rarr;</a>
+        @if(auth()->user()->canManageSystem())
+            <div class="stat-card">
+                <div class="stat-card-body">
+                    <div class="stat-card-label">Pengguna Sistem</div>
+                    <div class="stat-card-value">{{ $stats['total_users'] }}</div>
+                    <a href="{{ route('admin.users.index') }}" class="stat-card-link">Manajemen Akun &rarr;</a>
+                </div>
+                <div class="stat-icon-box" aria-hidden="true">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
             </div>
-            <div class="stat-icon-box" aria-hidden="true">
-                <i class="fa-solid fa-user-shield"></i>
+        @else
+            <div class="stat-card">
+                <div class="stat-card-body">
+                    <div class="stat-card-label">Agenda Kegiatan Aktif</div>
+                    <div class="stat-card-value">{{ $stats['total_agenda'] }}</div>
+                    <a href="{{ route('admin.agenda.index') }}" class="stat-card-link">Kelola Agenda &rarr;</a>
+                </div>
+                <div class="stat-icon-box" aria-hidden="true">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
             </div>
-        </div>
+        @endif
     @endif
 
-    @if(auth()->user()->isTimKomsos())
+    @if(auth()->user()->canManageKomsos())
         <div class="stat-card">
             <div class="stat-card-body">
                 <div class="stat-card-label">Total Berita</div>
@@ -94,6 +107,19 @@
             </div>
         </div>
     @endif
+
+    @if(auth()->user()->isSuperAdmin())
+        <div class="stat-card">
+            <div class="stat-card-body">
+                <div class="stat-card-label">Renungan Gembala</div>
+                <div class="stat-card-value">{{ $stats['total_renungan'] }}</div>
+                <a href="{{ route('romo.renungan.index') }}" class="stat-card-link">Lihat Renungan &rarr;</a>
+            </div>
+            <div class="stat-icon-box" aria-hidden="true">
+                <i class="fa-solid fa-book-bible"></i>
+            </div>
+        </div>
+    @endif
 </div>
 
 <!-- Ringkasan Data Aktual Paroki -->
@@ -102,7 +128,7 @@
     <div class="card-static">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-border);">
             <h2 style="font-size: 1.1rem; margin: 0;">Jadwal Misa Aktif Terbaru</h2>
-            @if(auth()->user()->isAdminSekretariat())
+            @if(auth()->user()->canManageOperasional())
                 <a href="{{ route('admin.jadwal.index') }}" style="font-size: 0.8rem; font-weight: 600;">Semua Jadwal</a>
             @endif
         </div>
@@ -123,8 +149,8 @@
         </ul>
     </div>
 
-    <!-- Aktivitas Audit Log Terbaru (Admin) / Berita Terbaru (Komsos) -->
-    @if(auth()->user()->isAdminSekretariat())
+    <!-- Panel Sekunder Berdasarkan Role -->
+    @if(auth()->user()->canManageSystem())
         <div class="card-static">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-border);">
                 <h2 style="font-size: 1.1rem; margin: 0;">Catatan Aktivitas Terkini</h2>
@@ -150,7 +176,33 @@
                 @endforelse
             </ul>
         </div>
-    @elseif(auth()->user()->isTimKomsos())
+    @elseif(auth()->user()->isAdminSekretariat())
+        <div class="card-static">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-border);">
+                <h2 style="font-size: 1.1rem; margin: 0;">Agenda Kegiatan Terbaru</h2>
+                <a href="{{ route('admin.agenda.index') }}" style="font-size: 0.8rem; font-weight: 600;">Kelola Agenda</a>
+            </div>
+            <ul style="list-style: none; font-size: 0.85rem;">
+                @forelse($recentAgendas as $ag)
+                    <li style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--color-border); padding: 0.65rem 0;">
+                        <div style="min-width: 0;">
+                            <strong style="color: var(--color-heading); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $ag->nama_kegiatan }}</strong>
+                            <span style="font-size: 0.75rem; color: var(--color-text-secondary);">
+                                {{ $ag->lokasi }}
+                            </span>
+                        </div>
+                        <span class="badge-paroki badge-stasi" style="flex-shrink: 0;">
+                            {{ $ag->tanggal_mulai ? $ag->tanggal_mulai->format('d/m/Y') : '-' }}
+                        </span>
+                    </li>
+                @empty
+                    <li style="color: var(--color-text-secondary); padding: 0.5rem 0;">Belum ada agenda kegiatan aktif.</li>
+                @endforelse
+            </ul>
+        </div>
+    @endif
+
+    @if(auth()->user()->canManageKomsos())
         <div class="card-static">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-border);">
                 <h2 style="font-size: 1.1rem; margin: 0;">Publikasi Berita Terbaru</h2>

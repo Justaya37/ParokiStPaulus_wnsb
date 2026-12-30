@@ -19,6 +19,7 @@ use Tests\TestCase;
 
 class AdminSekretariatEditCrudTest extends TestCase
 {
+    protected ?User $superAdmin = null;
     protected ?User $admin = null;
     protected ?User $komsos = null;
     protected ?User $romo = null;
@@ -27,6 +28,7 @@ class AdminSekretariatEditCrudTest extends TestCase
     {
         parent::setUp();
 
+        $this->superAdmin = User::whereHas('role', fn ($q) => $q->where('name', 'super_admin'))->first();
         $this->admin = User::whereHas('role', fn ($q) => $q->where('name', 'admin_sekretariat'))->first();
         $this->komsos = User::whereHas('role', fn ($q) => $q->where('name', 'tim_komsos'))->first();
         $this->romo = User::whereHas('role', fn ($q) => $q->where('name', 'romo_paroki'))->first();
@@ -292,9 +294,9 @@ class AdminSekretariatEditCrudTest extends TestCase
         }
     }
 
-    public function test_admin_can_update_user_with_optional_password_and_self_protection(): void
+    public function test_super_admin_can_update_user_with_optional_password_and_self_protection(): void
     {
-        $this->assertNotNull($this->admin);
+        $this->assertNotNull($this->superAdmin);
         $komsosRole = Role::where('name', 'tim_komsos')->first();
         $romoRole = Role::where('name', 'romo_paroki')->first();
         $this->assertNotNull($komsosRole);
@@ -316,13 +318,13 @@ class AdminSekretariatEditCrudTest extends TestCase
 
             $originalHash = $managedUser->password;
 
-            $indexRes = $this->actingAs($this->admin)->get(route('admin.users.index'));
+            $indexRes = $this->actingAs($this->superAdmin)->get(route('admin.users.index'));
             $indexRes->assertStatus(200);
             $indexRes->assertSee('modalEditUser', false);
             $indexRes->assertSee(route('admin.users.update', $managedUser->id), false);
 
             // 1. Update without password -> password hash must remain unchanged
-            $resKeepPass = $this->actingAs($this->admin)->put(route('admin.users.update', $managedUser->id), [
+            $resKeepPass = $this->actingAs($this->superAdmin)->put(route('admin.users.update', $managedUser->id), [
                 'role_id' => $romoRole->id,
                 'name' => 'Akun Uji Terbarui',
                 'email' => $managedUser->email,
@@ -340,7 +342,7 @@ class AdminSekretariatEditCrudTest extends TestCase
             $this->assertSame($originalHash, $managedUser->password);
 
             // 2. Update with new password -> password hash changes
-            $resNewPass = $this->actingAs($this->admin)->put(route('admin.users.update', $managedUser->id), [
+            $resNewPass = $this->actingAs($this->superAdmin)->put(route('admin.users.update', $managedUser->id), [
                 'role_id' => $romoRole->id,
                 'name' => 'Akun Uji Terbarui',
                 'email' => $managedUser->email,
@@ -353,28 +355,28 @@ class AdminSekretariatEditCrudTest extends TestCase
             $this->assertFalse((bool) $managedUser->status_aktif);
             $this->assertTrue(Hash::check('PasswordBaru987!', $managedUser->password));
 
-            // 3. Self-protection: admin cannot deactivate or change own role
-            $selfDeactivate = $this->actingAs($this->admin)->put(route('admin.users.update', $this->admin->id), [
-                'role_id' => $this->admin->role_id,
-                'name' => $this->admin->name,
-                'email' => $this->admin->email,
+            // 3. Self-protection: super admin cannot deactivate or change own role
+            $selfDeactivate = $this->actingAs($this->superAdmin)->put(route('admin.users.update', $this->superAdmin->id), [
+                'role_id' => $this->superAdmin->role_id,
+                'name' => $this->superAdmin->name,
+                'email' => $this->superAdmin->email,
                 'password' => '',
-                'no_hp' => $this->admin->no_hp ?? '',
+                'no_hp' => $this->superAdmin->no_hp ?? '',
             ]);
             $selfDeactivate->assertSessionHas('error');
 
-            $selfDemote = $this->actingAs($this->admin)->put(route('admin.users.update', $this->admin->id), [
+            $selfDemote = $this->actingAs($this->superAdmin)->put(route('admin.users.update', $this->superAdmin->id), [
                 'role_id' => $komsosRole->id,
-                'name' => $this->admin->name,
-                'email' => $this->admin->email,
+                'name' => $this->superAdmin->name,
+                'email' => $this->superAdmin->email,
                 'password' => '',
                 'status_aktif' => '1',
             ]);
             $selfDemote->assertSessionHas('error');
 
-            $this->admin->refresh();
-            $this->assertTrue((bool) $this->admin->status_aktif);
-            $this->assertSame('admin_sekretariat', $this->admin->role->name);
+            $this->superAdmin->refresh();
+            $this->assertTrue((bool) $this->superAdmin->status_aktif);
+            $this->assertSame('super_admin', $this->superAdmin->role->name);
         } finally {
             if ($managedUser) {
                 AuditLog::where('entitas', 'User')->where('entitas_id', $managedUser->id)->delete();

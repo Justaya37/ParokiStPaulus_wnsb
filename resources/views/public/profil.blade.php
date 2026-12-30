@@ -139,7 +139,7 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
             @foreach($kategorials as $kat)
                 <div class="card-paroki">
-                    <span class="badge-paroki badge-utama" style="margin-bottom: 0.5rem;">{{ $kat->kode_organisasi }}</span>
+                    <span class="badge-paroki badge-utama badge-location-wrap" style="margin-bottom: 0.5rem;">{{ $kat->formatted_kode }}</span>
                     <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">{{ $kat->nama_organisasi }}</h3>
                     <p style="font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem;">
                         {{ $kat->deskripsi }}

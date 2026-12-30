@@ -36,14 +36,42 @@
             <!-- Role-Based Navigation Menu -->
             <ul class="sidebar-menu">
                 @if(auth()->user()->isRomoParoki())
-                    {{-- MENU KHUSUS ROMO PAROKI: HANYA MODUL RENUNGAN --}}
+                    {{-- MENU KHUSUS ROMO PAROKI: RENUNGAN + PANTAUAN PAROKI READ-ONLY --}}
                     <li class="sidebar-section-label">
-                        Rubrik Renungan & Sapaan Gembala
+                        Rubrik Renungan &amp; Sapaan Gembala
                     </li>
                     <li>
                         <a href="{{ route('romo.renungan.index') }}" class="sidebar-link {{ request()->routeIs('romo.renungan*') ? 'active' : '' }}">
                             <i class="fa-solid fa-book-bible"></i>
                             <span>Renungan Gembala</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-section-label">
+                        Pantauan Paroki (Read-Only)
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.agenda.index') }}" class="sidebar-link {{ request()->routeIs('admin.agenda*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <span>Agenda Kegiatan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('master.lingkungan.index') }}" class="sidebar-link {{ request()->routeIs('master.lingkungan*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>14 Lingkungan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('master.stasi.index') }}" class="sidebar-link {{ request()->routeIs('master.stasi*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>7 Stasi</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.warta.index') }}" class="sidebar-link {{ request()->routeIs('admin.warta*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>Warta Paroki</span>
                         </a>
                     </li>
                 @else
@@ -54,10 +82,29 @@
                         </a>
                     </li>
 
-                    {{-- MENU ADMIN SEKRETARIAT --}}
-                    @if(auth()->user()->isAdminSekretariat())
+                    {{-- MENU SISTEM & MONITORING (EKSKLUSIF SUPER ADMIN) --}}
+                    @if(auth()->user()->canManageSystem())
                         <li class="sidebar-section-label">
-                            Administrasi Paroki
+                            Sistem &amp; Monitoring
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-user-shield"></i>
+                                <span>Manajemen Pengguna</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.audit_logs') }}" class="sidebar-link {{ request()->routeIs('admin.audit_logs*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Audit &amp; Error Log</span>
+                            </a>
+                        </li>
+                    @endif
+
+                    {{-- MENU OPERASIONAL PAROKI (SUPER ADMIN & SEKRETARIAT) --}}
+                    @if(auth()->user()->canManageOperasional())
+                        <li class="sidebar-section-label">
+                            Operasional Paroki
                         </li>
                         <li>
                             <a href="{{ route('admin.jadwal.index') }}" class="sidebar-link {{ request()->routeIs('admin.jadwal*') ? 'active' : '' }}">
@@ -82,19 +129,6 @@
                                 <i class="fa-solid fa-file-pdf"></i>
                                 <span>Warta Paroki</span>
                             </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
-                                <i class="fa-solid fa-user-shield"></i>
-                                <span>Manajemen Pengguna</span>
-                            </a>
-                        </li>
-                    @endif
-
-                    {{-- DATA MASTER PAROKI (KHUSUS ADMIN SEKRETARIAT) --}}
-                    @if(auth()->user()->isAdminSekretariat())
-                        <li class="sidebar-section-label">
-                            Data Master Paroki
                         </li>
                         <li>
                             <a href="{{ route('master.profil') }}" class="sidebar-link {{ request()->routeIs('master.profil') ? 'active' : '' }}">
@@ -144,16 +178,23 @@
                                 <span>Informasi Sakramen</span>
                             </a>
                         </li>
+                    @endif
+
+                    {{-- OVERRIDE RENUNGAN UNTUK SUPER ADMIN --}}
+                    @if(auth()->user()->isSuperAdmin())
+                        <li class="sidebar-section-label">
+                            Rubrik Renungan
+                        </li>
                         <li>
-                            <a href="{{ route('admin.audit_logs') }}" class="sidebar-link {{ request()->routeIs('admin.audit_logs*') ? 'active' : '' }}">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span>Audit &amp; Error Log</span>
+                            <a href="{{ route('romo.renungan.index') }}" class="sidebar-link {{ request()->routeIs('romo.renungan*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-book-bible"></i>
+                                <span>Renungan Gembala</span>
                             </a>
                         </li>
                     @endif
 
-                    {{-- MENU TIM KOMSOS / OMK --}}
-                    @if(auth()->user()->isTimKomsos())
+                    {{-- MENU TIM KOMSOS / OMK (+ OVERRIDE SUPER ADMIN) --}}
+                    @if(auth()->user()->canManageKomsos())
                         <li class="sidebar-section-label">
                             Media Komsos &amp; OMK
                         </li>

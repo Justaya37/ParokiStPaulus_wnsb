@@ -16,6 +16,7 @@ use Tests\TestCase;
 
 class SecurityHardeningTest extends TestCase
 {
+    protected ?User $superAdmin = null;
     protected ?User $admin = null;
     protected ?User $komsos = null;
     protected string $defaultPassword;
@@ -24,6 +25,7 @@ class SecurityHardeningTest extends TestCase
     {
         parent::setUp();
 
+        $this->superAdmin = User::whereHas('role', fn ($q) => $q->where('name', 'super_admin'))->first();
         $this->admin = User::whereHas('role', fn ($q) => $q->where('name', 'admin_sekretariat'))->first();
         $this->komsos = User::whereHas('role', fn ($q) => $q->where('name', 'tim_komsos'))->first();
         $this->defaultPassword = env('INITIAL_APP_PASSWORD', 'ParokiWonosobo2026!');
@@ -204,12 +206,12 @@ class SecurityHardeningTest extends TestCase
 
     public function test_simulate_error_is_forbidden_in_production_environment(): void
     {
-        $this->assertNotNull($this->admin);
+        $this->assertNotNull($this->superAdmin);
 
         try {
             app()->detectEnvironment(fn () => 'production');
             $res = $this->withSession(['_token' => 'csrf-test-token'])
-                ->actingAs($this->admin)
+                ->actingAs($this->superAdmin)
                 ->post(route('admin.audit_logs.simulate_error'), ['_token' => 'csrf-test-token']);
             $res->assertStatus(403);
         } finally {
@@ -223,14 +225,14 @@ class SecurityHardeningTest extends TestCase
         $this->assertNotContains('role_id', $fillable);
         $this->assertNotContains('status_aktif', $fillable);
 
-        $this->assertNotNull($this->admin);
+        $this->assertNotNull($this->superAdmin);
         $komsosRole = Role::where('name', 'tim_komsos')->first();
         $this->assertNotNull($komsosRole);
 
         $testEmail = 'user.hardening.' . Str::random(6) . '@parokiwonosobo.org';
 
         try {
-            $res = $this->actingAs($this->admin)->post(route('admin.users.store'), [
+            $res = $this->actingAs($this->superAdmin)->post(route('admin.users.store'), [
                 'role_id' => $komsosRole->id,
                 'name' => 'Pengguna Uji Hardening',
                 'email' => $testEmail,

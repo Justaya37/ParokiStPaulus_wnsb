@@ -76,7 +76,9 @@ class ParokiSystemTest extends TestCase
 
     public function test_admin_can_access_admin_modules(): void
     {
+        $superAdmin = User::whereHas('role', fn($q) => $q->where('name', 'super_admin'))->first();
         $admin = User::whereHas('role', fn($q) => $q->where('name', 'admin_sekretariat'))->first();
+        $this->assertNotNull($superAdmin);
         $this->assertNotNull($admin);
 
         $dashboard = $this->actingAs($admin)->get('/dashboard');
@@ -87,15 +89,25 @@ class ParokiSystemTest extends TestCase
         $dashboard->assertSee('rel="shortcut icon"', false);
         $dashboard->assertSee('ST. PAULUS');
         $dashboard->assertSee('WONOSOBO ADMIN');
+        $dashboard->assertDontSee('Manajemen Pengguna');
+        $dashboard->assertDontSee('Audit &amp; Error Log', false);
 
-        $response = $this->actingAs($admin)->get('/dashboard/admin/jadwal-ekaristi');
-        $response->assertStatus(200);
+        // Sekretariat bisa akses modul operasional
+        $this->actingAs($admin)->get('/dashboard/admin/jadwal-ekaristi')->assertStatus(200);
+        $this->actingAs($admin)->get('/dashboard/master-data/profil-paroki')->assertStatus(200);
 
-        $response = $this->actingAs($admin)->get('/dashboard/admin/manajemen-pengguna');
-        $response->assertStatus(200);
+        // Sekretariat dilarang akses Manajemen Pengguna & Audit Log (eksklusif Super Admin)
+        $this->actingAs($admin)->get('/dashboard/admin/manajemen-pengguna')->assertStatus(403);
+        $this->actingAs($admin)->get('/dashboard/admin/audit-logs')->assertStatus(403);
 
-        $response = $this->actingAs($admin)->get('/dashboard/master-data/profil-paroki');
-        $response->assertStatus(200);
+        // Super Admin memiliki akses penuh ke Sistem & Monitoring serta seluruh modul operasional
+        $superDash = $this->actingAs($superAdmin)->get('/dashboard');
+        $superDash->assertStatus(200);
+        $superDash->assertSee('Sistem &amp; Monitoring', false);
+        $superDash->assertSee('Operasional Paroki');
+        $this->actingAs($superAdmin)->get('/dashboard/admin/manajemen-pengguna')->assertStatus(200);
+        $this->actingAs($superAdmin)->get('/dashboard/admin/audit-logs')->assertStatus(200);
+        $this->actingAs($superAdmin)->get('/dashboard/admin/jadwal-ekaristi')->assertStatus(200);
     }
 
     public function test_komsos_cannot_access_admin_or_master_data(): void
@@ -122,14 +134,19 @@ class ParokiSystemTest extends TestCase
         $response = $this->actingAs($romo)->get('/dashboard/romo/renungan');
         $response->assertStatus(200);
 
-        // Sidebar for Romo only displays Renungan menu and hides other modules
-        $response->assertSee('Rubrik Renungan & Sapaan Gembala', false);
+        // Sidebar for Romo displays Renungan + Pantauan Paroki (Read-Only) and hides other modules
+        $response->assertSee('Rubrik Renungan &amp; Sapaan Gembala', false);
         $response->assertSee('Renungan Gembala');
+        $response->assertSee('Pantauan Paroki (Read-Only)');
+        $response->assertSee('Agenda Kegiatan');
+        $response->assertSee('14 Lingkungan');
+        $response->assertSee('7 Stasi');
+        $response->assertSee('Warta Paroki');
         $response->assertDontSee('Dashboard Utama');
-        $response->assertDontSee('Data Master Paroki');
         $response->assertDontSee('Jadwal Ekaristi');
-        $response->assertDontSee('Warta Paroki');
         $response->assertDontSee('Manajemen Pengguna');
+        $response->assertDontSee('Audit &amp; Error Log', false);
+        $response->assertDontSee('Berita Paroki');
 
         // Accessing general dashboard redirects Romo directly to Renungan
         $dashResponse = $this->actingAs($romo)->get('/dashboard');
@@ -232,23 +249,27 @@ class ParokiSystemTest extends TestCase
 
     public function test_galeri_thumbnails_and_proportions_render_properly(): void
     {
+        $album = \App\Models\GaleriAlbum::with('fotos')->where('status', 'published')->first();
+        $expectedImage = ($album && $album->fotos->isNotEmpty())
+            ? 'storage/' . $album->fotos->first()->file_path
+            : 'storage/galeri/XSiAMxeYfmh2nyUcJNDB96bvGauticAIdQCLUiC2.jpg';
+
         $homeResponse = $this->get('/');
         $homeResponse->assertStatus(200);
         $homeResponse->assertSee('galeri-grid-3');
         $homeResponse->assertSee('aspect-4-3');
-        $homeResponse->assertSee('storage/galeri/xmPBncaayVXCF9D2ynpxZWSmDCZ8MH42J4d8Yv2u.jpg');
+        $homeResponse->assertSee($expectedImage);
 
         $galeriList = $this->get('/galeri');
         $galeriList->assertStatus(200);
         $galeriList->assertSee('galeri-grid-3');
         $galeriList->assertSee('aspect-4-3');
-        $galeriList->assertSee('storage/galeri/xmPBncaayVXCF9D2ynpxZWSmDCZ8MH42J4d8Yv2u.jpg');
+        $galeriList->assertSee($expectedImage);
 
-        $album = \App\Models\GaleriAlbum::where('status', 'published')->first();
         if ($album) {
             $detailResponse = $this->get('/galeri/' . $album->slug);
             $detailResponse->assertStatus(200);
-            $detailResponse->assertSee('storage/galeri/xmPBncaayVXCF9D2ynpxZWSmDCZ8MH42J4d8Yv2u.jpg');
+            $detailResponse->assertSee($expectedImage);
             $detailResponse->assertSee('galeriLightbox');
         }
     }
@@ -328,18 +349,18 @@ class ParokiSystemTest extends TestCase
 
     public function test_error_reporting_service_and_dashboard_tabs(): void
     {
-        $admin = User::whereHas('role', fn($q) => $q->where('name', 'admin_sekretariat'))->first();
-        $this->assertNotNull($admin);
+        $superAdmin = User::whereHas('role', fn($q) => $q->where('name', 'super_admin'))->first();
+        $this->assertNotNull($superAdmin);
 
-        // 1. Akses halaman monitoring 3 tab
-        $responseActivity = $this->actingAs($admin)->get(route('admin.audit_logs', ['tab' => 'activity']));
+        // 1. Akses halaman monitoring 3 tab (Eksklusif Super Admin)
+        $responseActivity = $this->actingAs($superAdmin)->get(route('admin.audit_logs', ['tab' => 'activity']));
         $responseActivity->assertStatus(200);
         $responseActivity->assertSee('Log Aktivitas');
         $responseActivity->assertSee('Error Reporting Server');
         $responseActivity->assertSee('Database Trigger Log');
 
         // 2. Uji Simulasi Error
-        $simResponse = $this->actingAs($admin)->post(route('admin.audit_logs.simulate_error'));
+        $simResponse = $this->actingAs($superAdmin)->post(route('admin.audit_logs.simulate_error'));
         $simResponse->assertRedirect(route('admin.audit_logs', ['tab' => 'errors']));
 
         $this->assertDatabaseHas('error_logs', [
@@ -351,7 +372,7 @@ class ParokiSystemTest extends TestCase
         $this->assertNotNull($errorLog);
 
         // 3. Uji Tandai Selesai
-        $resolveResponse = $this->actingAs($admin)->post(route('admin.audit_logs.resolve_error', $errorLog->id));
+        $resolveResponse = $this->actingAs($superAdmin)->post(route('admin.audit_logs.resolve_error', $errorLog->id));
         $resolveResponse->assertRedirect(route('admin.audit_logs', ['tab' => 'errors']));
 
         $this->assertDatabaseHas('error_logs', [
@@ -359,10 +380,12 @@ class ParokiSystemTest extends TestCase
             'is_resolved' => true,
         ]);
 
-        // 4. Pastikan Romo Paroki dan Tim Komsos tidak bisa mengakses modul audit logs ini
+        // 4. Pastikan Sekretariat, Romo Paroki, dan Tim Komsos mendapat 403 di audit logs
+        $sekretariat = User::whereHas('role', fn($q) => $q->where('name', 'admin_sekretariat'))->first();
         $romo = User::whereHas('role', fn($q) => $q->where('name', 'romo_paroki'))->first();
         $komsos = User::whereHas('role', fn($q) => $q->where('name', 'tim_komsos'))->first();
 
+        $this->actingAs($sekretariat)->get(route('admin.audit_logs'))->assertStatus(403);
         $this->actingAs($romo)->get(route('admin.audit_logs'))->assertStatus(403);
         $this->actingAs($komsos)->get(route('admin.audit_logs'))->assertStatus(403);
     }

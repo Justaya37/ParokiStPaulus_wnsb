@@ -382,11 +382,34 @@
         initSingleMap(document.getElementById('profilMap'), true);
     }
 
+    function initPasswordToggles() {
+        document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var targetId = btn.getAttribute('data-target');
+                var input = targetId ? document.getElementById(targetId) : null;
+                if (!input) return;
+
+                var isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+
+                var icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-eye', !isHidden);
+                    icon.classList.toggle('fa-eye-slash', isHidden);
+                }
+
+                btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+                btn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+            });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initMobileNavbar();
         initQuickDropdown();
         initDashboardSidebar();
         initModals();
+        initPasswordToggles();
         initConfirmForms();
         initAutoSubmitSelects();
         initPublicTabs();

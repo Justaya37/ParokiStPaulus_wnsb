@@ -123,7 +123,12 @@
             <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label" for="password">Kata Sandi Awal * (Min 8)</label>
-                    <input type="password" name="password" id="password" class="form-control" required minlength="8" placeholder="••••••••">
+                    <div class="password-input-wrap">
+                        <input type="password" name="password" id="password" class="form-control" required minlength="8" placeholder="••••••••" autocomplete="new-password">
+                        <button type="button" class="password-toggle-btn" data-password-toggle data-target="password" aria-label="Tampilkan kata sandi" aria-pressed="false" title="Tampilkan / Sembunyikan Kata Sandi">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -187,7 +192,12 @@
             <div class="form-grid-2">
                 <div class="form-group">
                     <label class="form-label" for="edit_user_password">Kata Sandi Baru (Opsional)</label>
-                    <input type="password" name="password" id="edit_user_password" class="form-control" minlength="8" placeholder="Kosongkan jika tetap">
+                    <div class="password-input-wrap">
+                        <input type="password" name="password" id="edit_user_password" class="form-control" minlength="8" placeholder="Kosongkan jika tetap" autocomplete="new-password">
+                        <button type="button" class="password-toggle-btn" data-password-toggle data-target="edit_user_password" aria-label="Tampilkan kata sandi" aria-pressed="false" title="Tampilkan / Sembunyikan Kata Sandi">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="form-group">

@@ -83,6 +83,11 @@ class User extends Authenticatable
         return $roleName === $roles;
     }
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin');
+    }
+
     public function isAdminSekretariat(): bool
     {
         return $this->hasRole('admin_sekretariat');
@@ -96,5 +101,25 @@ class User extends Authenticatable
     public function isTimKomsos(): bool
     {
         return $this->hasRole('tim_komsos');
+    }
+
+    public function canManageSystem(): bool
+    {
+        return $this->isSuperAdmin();
+    }
+
+    public function canManageOperasional(): bool
+    {
+        return $this->hasRole(['super_admin', 'admin_sekretariat']);
+    }
+
+    public function canManageRenungan(): bool
+    {
+        return $this->hasRole(['super_admin', 'romo_paroki']);
+    }
+
+    public function canManageKomsos(): bool
+    {
+        return $this->hasRole(['super_admin', 'tim_komsos']);
     }
 }

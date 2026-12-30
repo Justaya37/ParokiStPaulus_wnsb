@@ -3,9 +3,9 @@
 @section('title', 'Masuk Pengelola Sistem - Paroki Santo Paulus Wonosobo')
 
 @section('content')
-<div class="section-py" style="display: flex; align-items: center; justify-content: center; min-height: 70vh;">
-    <div style="width: 100%; max-width: 440px; padding: 0 1rem;">
-        <div class="card-static" style="padding: 2.25rem;">
+<div class="section-py login-page-section">
+    <div class="login-card-wrap">
+        <div class="card-static login-card">
             <!-- Brand Icon -->
             <div style="text-align: center; margin-bottom: 1.75rem;">
                 <div style="width: 56px; height: 56px; border-radius: var(--radius-lg); background-color: var(--color-primary); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 0.85rem;">
@@ -35,7 +35,12 @@
 
                 <div class="form-group">
                     <label class="form-label" for="password">Kata Sandi</label>
-                    <input type="password" name="password" id="password" class="form-control" required placeholder="••••••••">
+                    <div class="password-input-wrap">
+                        <input type="password" name="password" id="password" class="form-control" required placeholder="••••••••" autocomplete="current-password">
+                        <button type="button" class="password-toggle-btn" data-password-toggle data-target="password" aria-label="Tampilkan kata sandi" aria-pressed="false" title="Tampilkan / Sembunyikan Kata Sandi">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     @error('password')
                         <span style="font-size: 0.8rem; color: var(--color-danger); display: block; margin-top: 0.25rem;">{{ $message }}</span>
                     @enderror
@@ -53,8 +58,8 @@
                 </button>
             </form>
 
-            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.8rem; color: var(--color-text-secondary);">
-                Khusus petugas terotorisasi: Admin Sekretariat, Romo Paroki, dan Tim Komsos.
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.5;">
+                Khusus petugas terotorisasi: Super Admin, Sekretariat, Romo Paroki, dan Komsos / OMK.
             </div>
         </div>
     </div>

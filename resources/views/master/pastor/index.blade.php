@@ -28,7 +28,7 @@
                 <tr>
                     <th style="width: 26%;">Nama Pastor &amp; Gelar</th>
                     <th style="width: 22%;">Masa Pelayanan</th>
-                    <th style="width: 40%;">Riwayat Periode Jabatan</th>
+                    <th style="width: 40%;">Riwayat Periode Jabatan (Opsional)</th>
                     <th style="width: 12%; text-align: right;">Aksi</th>
                 </tr>
             </thead>
@@ -78,6 +78,9 @@
                                 </div>
                             @endif
 
+                            <div style="font-size: 0.725rem; color: var(--color-text-secondary); margin-bottom: 0.35rem;">
+                                Tambah Riwayat Periode Jabatan (Opsional):
+                            </div>
                             <form action="{{ route('master.pastor.pelayanan.store', $p->id) }}" method="POST" style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.4rem; align-items: center;">
                                 @csrf
                                 <input type="text" name="jabatan" class="form-control" style="font-size: 0.78rem; padding: 0.35rem 0.55rem;" placeholder="Jabatan (cth: Pastor Kepala)" required>

@@ -19,7 +19,7 @@
         @forelse($pastors as $p)
             <div class="card-paroki" style="display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div class="pastor-card-top">
+                    <div class="pastor-card-top" style="{{ (!$p->keterangan && $p->pelayanans->isEmpty()) ? 'margin-bottom: 0;' : '' }}">
                         <div class="pastor-avatar">
                             <i class="fa-solid fa-user-tie"></i>
                         </div>
@@ -47,24 +47,24 @@
                         </p>
                     @endif
 
-                    <!-- Riwayat Periode Penugasan -->
-                    <div style="border-top: 1px solid var(--color-border); padding-top: 1rem;">
-                        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-                            Riwayat Periode Pelayanan:
+                    @if($p->pelayanans->isNotEmpty())
+                        <!-- Riwayat Periode Penugasan -->
+                        <div style="border-top: 1px solid var(--color-border); padding-top: 1rem;">
+                            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                                Riwayat Periode Pelayanan:
+                            </div>
+                            <ul style="list-style: none; font-size: 0.875rem; line-height: 1.8;">
+                                @foreach($p->pelayanans as $pel)
+                                    <li style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.5rem; border-bottom: 1px dashed var(--color-border); padding: 0.25rem 0;">
+                                        <span style="font-weight: 600; color: var(--color-heading);">{{ $pel->jabatan }}</span>
+                                        <span style="color: var(--color-text-secondary);">
+                                            {{ $pel->tahun_mulai }} &ndash; {{ $pel->tahun_selesai ?? 'Sekarang' }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
-                        <ul style="list-style: none; font-size: 0.875rem; line-height: 1.8;">
-                            @forelse($p->pelayanans as $pel)
-                                <li style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.5rem; border-bottom: 1px dashed var(--color-border); padding: 0.25rem 0;">
-                                    <span style="font-weight: 600; color: var(--color-heading);">{{ $pel->jabatan }}</span>
-                                    <span style="color: var(--color-text-secondary);">
-                                        {{ $pel->tahun_mulai }} &ndash; {{ $pel->tahun_selesai ?? 'Sekarang' }}
-                                    </span>
-                                </li>
-                            @empty
-                                <li style="color: var(--color-text-secondary); font-style: italic;">Riwayat masa bakti sedang diverifikasi sekretariat.</li>
-                            @endforelse
-                        </ul>
-                    </div>
+                    @endif
                 </div>
             </div>
         @empty

@@ -2,6 +2,8 @@
 
 @section('title', 'Kelola Agenda Kegiatan')
 
+@php($canEditOperasional = auth()->user()->canManageOperasional())
+
 @section('content')
 <div class="module-header">
     <div>
@@ -10,9 +12,15 @@
             Kalender acara retret, rapat dewan pastoral, perayaan sakramental, dan kegiatan umum paroki.
         </p>
     </div>
-    <button type="button" class="btn-paroki btn-primary" data-modal-open="modalTambahAgenda">
-        <i class="fa-solid fa-plus"></i> Tambah Agenda
-    </button>
+    @if($canEditOperasional)
+        <button type="button" class="btn-paroki btn-primary" data-modal-open="modalTambahAgenda">
+            <i class="fa-solid fa-plus"></i> Tambah Agenda
+        </button>
+    @else
+        <span class="badge-paroki badge-stasi" style="padding: 0.4rem 0.75rem;">
+            <i class="fa-solid fa-eye"></i> Mode Pantauan (Read-Only)
+        </span>
+    @endif
 </div>
 
 <!-- Tabel Agenda -->
@@ -28,7 +36,9 @@
                     <th>Lokasi</th>
                     <th>Penyelenggara</th>
                     <th>Status</th>
-                    <th style="text-align: right;">Aksi</th>
+                    @if($canEditOperasional)
+                        <th style="text-align: right;">Aksi</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -52,40 +62,42 @@
                                 <span class="badge-paroki badge-neutral">Non-Aktif</span>
                             @endif
                         </td>
-                        <td style="text-align: right;">
-                            <div class="table-actions-cell">
-                                <button type="button"
-                                    class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
-                                    data-modal-target="modalEditAgenda"
-                                    data-form-id="formEditAgenda"
-                                    data-action="{{ route('admin.agenda.update', $ag->id) }}"
-                                    data-payload="{{ json_encode([
-                                        'nama_kegiatan' => $ag->nama_kegiatan,
-                                        'kategori_kegiatan' => $ag->kategori_kegiatan,
-                                        'penyelenggara' => $ag->penyelenggara,
-                                        'tanggal_mulai' => $ag->tanggal_mulai ? $ag->tanggal_mulai->format('Y-m-d') : '',
-                                        'tanggal_selesai' => $ag->tanggal_selesai ? $ag->tanggal_selesai->format('Y-m-d') : '',
-                                        'waktu_mulai' => $ag->waktu_mulai ? date('H:i', strtotime($ag->waktu_mulai)) : '',
-                                        'lokasi' => $ag->lokasi,
-                                        'deskripsi' => $ag->deskripsi,
-                                        'kontak_person' => $ag->kontak_person ?? '',
-                                        'is_aktif' => (bool) $ag->is_aktif,
-                                    ]) }}">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit
-                                </button>
-                                <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" data-confirm="Hapus agenda ini?" style="display: inline-block;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
-                                        <i class="fa-solid fa-trash"></i> Hapus
+                        @if($canEditOperasional)
+                            <td style="text-align: right;">
+                                <div class="table-actions-cell">
+                                    <button type="button"
+                                        class="btn-paroki btn-secondary btn-xs js-edit-modal-btn"
+                                        data-modal-target="modalEditAgenda"
+                                        data-form-id="formEditAgenda"
+                                        data-action="{{ route('admin.agenda.update', $ag->id) }}"
+                                        data-payload="{{ json_encode([
+                                            'nama_kegiatan' => $ag->nama_kegiatan,
+                                            'kategori_kegiatan' => $ag->kategori_kegiatan,
+                                            'penyelenggara' => $ag->penyelenggara,
+                                            'tanggal_mulai' => $ag->tanggal_mulai ? $ag->tanggal_mulai->format('Y-m-d') : '',
+                                            'tanggal_selesai' => $ag->tanggal_selesai ? $ag->tanggal_selesai->format('Y-m-d') : '',
+                                            'waktu_mulai' => $ag->waktu_mulai ? date('H:i', strtotime($ag->waktu_mulai)) : '',
+                                            'lokasi' => $ag->lokasi,
+                                            'deskripsi' => $ag->deskripsi,
+                                            'kontak_person' => $ag->kontak_person ?? '',
+                                            'is_aktif' => (bool) $ag->is_aktif,
+                                        ]) }}">
+                                        <i class="fa-solid fa-pen-to-square"></i> Edit
                                     </button>
-                                </form>
-                            </div>
-                        </td>
+                                    <form action="{{ route('admin.agenda.destroy', $ag->id) }}" method="POST" data-confirm="Hapus agenda ini?" style="display: inline-block;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-paroki btn-ghost-danger btn-xs" title="Hapus">
+                                            <i class="fa-solid fa-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        @endif
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" style="text-align: center; padding: 2.5rem; color: var(--color-text-secondary);">
+                        <td colspan="{{ $canEditOperasional ? 8 : 7 }}" style="text-align: center; padding: 2.5rem; color: var(--color-text-secondary);">
                             Belum ada agenda kegiatan yang dicatat. Klik "Tambah Agenda" untuk membuat baru.
                         </td>
                     </tr>
@@ -99,6 +111,7 @@
     {{ $agendas->links('vendor.pagination.paroki') }}
 </div>
 
+@if($canEditOperasional)
 <!-- Modal Tambah Agenda -->
 <div id="modalTambahAgenda" class="modal-backdrop-paroki" aria-hidden="true">
     <div class="modal-card-paroki" role="dialog" aria-modal="true" aria-labelledby="titleTambahAgenda">
@@ -237,4 +250,5 @@
         </form>
     </div>
 </div>
+@endif
 @endsection

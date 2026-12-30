@@ -1256,6 +1256,91 @@ select.form-control option {
   color: var(--color-text-primary);
 }
 
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-input-bg) inset !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  caret-color: var(--color-text-primary);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrap .form-control {
+  width: 100%;
+  padding-right: 2.9rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+  color: var(--color-heading);
+  background-color: var(--color-surface-subtle);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.login-page-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+}
+
+.login-card-wrap {
+  width: 100%;
+  max-width: 440px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.login-card {
+  padding: 2.25rem;
+}
+
+.kategorial-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 1.25rem;
+}
+
+.kategorial-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--color-primary);
@@ -2141,6 +2226,10 @@ nav[role="navigation"] svg {
   }
   .dashboard-sidebar.is-open {
     display: flex;
+    max-height: 75dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
   #sidebarToggleBtn {
     display: inline-flex !important;
@@ -2299,6 +2388,9 @@ nav[role="navigation"] svg {
   .card-static,
   .card-surface {
     padding: 1.25rem;
+  }
+  .kategorial-admin-grid {
+    grid-template-columns: 1fr;
   }
   .dashboard-topbar {
     padding: 0.7rem 1rem;
@@ -2488,6 +2580,9 @@ nav[role="navigation"] svg {
   .card-static,
   .card-surface {
     padding: 1rem;
+  }
+  .login-card {
+    padding: 1.5rem 1.25rem;
   }
   .pastor-card-top {
     gap: 0.85rem;
